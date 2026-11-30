@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>루펠 온라인 코칭</title>
+<meta name="description" content="연습 영상을 보내면 국가대표 출신 RUPPELL 코치가 교정 포인트와 연습 방법을 제공합니다. MTB · BMX 프리스타일 · BMX 레이싱.">
+<meta name="theme-color" content="#05070d">
+
+<script>
+/* ================================================================
+   ★ 여기만 고치면 돼요 ★
+   - APPS_SCRIPT_URL : 구글 Apps Script를 배포하고 받은 주소(…/exec)를 따옴표 안에 붙여 넣어요.
+                       비워 두면 "연결 전 시험 모드"로 동작해요(신청이 저장되지 않아요).
+   - OFFLINE_URL     : 오프라인 강습 신청 버튼 주소
+   - PRODUCTS        : 가격표. price 숫자만 바꾸면 페이지 전체에 반영돼요.
+   ================================================================ */
+const APPS_SCRIPT_URL = "";
+const OFFLINE_URL = "https://jihobmx-hub.github.io/ruppell/";
+const PRODUCTS = [
+  { id: "one",   name: "1건 피드백",      en: "SINGLE",        price: 18000,  desc: "영상 1건 정밀 피드백. 처음이라면 가볍게 시작." },
+  { id: "three", name: "3건 묶음",        en: "PACK OF 3",     price: 45000,  desc: "교정 → 재촬영 → 재확인. 변화를 직접 확인하는 구성." },
+  { id: "five",  name: "5건 묶음",        en: "PACK OF 5",     price: 69000,  desc: "기술 하나를 완성까지. 건당 가장 합리적인 묶음." },
+  { id: "daily", name: "1개월 매일 코칭", en: "DAILY 1 MONTH", price: 149000, desc: "1개월간 하루 1건. 보완점 1개 + 맞춤 연습 방법 1개로 매일 교정.", badge: "월 5명 한정" }
+];
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:ital,wdth,wght@0,100..125,400..900;1,100..125,400..900&display=swap">
+<link rel="preload" href="assets/A2Z-400.otf" as="font" type="font/otf" crossorigin>
+<link rel="preload" href="assets/A2Z-900.otf" as="font" type="font/otf" crossorigin>
+
+<style>
+@font-face{font-family:"A2Z";font-weight:400;font-display:swap;src:url("assets/A2Z-400.otf") format("opentype")}
+@font-face{font-family:"A2Z";font-weight:700;font-display:swap;src:url("assets/A2Z-700.otf") format("opentype")}
+@font-face{font-family:"A2Z";font-weight:900;font-display:swap;src:url("assets/A2Z-900.otf") format("opentype")}
+
+:root{
+  color-scheme:dark;
+  --ink:#05070d; --ink-2:#0a0f1c; --card:#0A1228; --line:#1c2a4a; --line-2:#2A4A8A;
+  --sky:#A2CAFC; --ice:#D9EBFD; --blue:#1F4FFF; --white:#f4f8ff; --muted:#7f93b8;
+  --go:#5fe3a1; --danger:#ff9a8f; --paper:#eef3fa; --paper-ink:#0b1020;
+  --f:"A2Z","Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --d:"Saira","A2Z","Arial Black",sans-serif;
+  --gut:max(18px,env(safe-area-inset-left,0px));
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
+body{overflow-x:clip}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--ink);color:var(--ice);font-family:var(--f);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;padding-bottom:58px}
+img{max-width:100%;display:block}
+a{color:inherit}
+[hidden]{display:none!important}
+::selection{background:var(--blue);color:#fff}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--gut)}
+.skip{position:absolute;left:-999px;top:8px;z-index:50;background:var(--blue);color:#fff;padding:.5rem .9rem;border-radius:8px}
+.skip:focus{left:12px}
+/* 필름 그레인 */
+.grain{position:fixed;inset:-50%;pointer-events:none;z-index:40;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* 버튼 */
+.btn{display:inline-flex;align-items:center;gap:.6rem;font:inherit;font-weight:700;font-size:1rem;border-radius:12px;border:0;background:var(--blue);color:#fff;padding:.95rem 1.4rem;min-height:52px;cursor:pointer;text-decoration:none;transition:transform .25s var(--ease),background .25s}
+.btn:hover{background:#3a64ff;transform:translateY(-2px)}
+.btn .arr{transition:transform .3s var(--ease)}
+.btn:hover .arr,.link:hover .arr{transform:translateX(4px)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.link{display:inline-flex;align-items:center;gap:.5rem;color:var(--ice);text-decoration:none;font-weight:700;border-bottom:1px solid var(--line-2);padding:.4rem 0}
+.link:hover{border-color:var(--sky);color:var(--white)}
+.link .arr{display:inline-block;transition:transform .3s var(--ease)}
+
+/* 상단 바 */
+.nav{position:fixed;top:0;left:0;right:0;z-index:30;transition:background .3s,backdrop-filter .3s}
+.nav.solid{background:rgba(5,7,13,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;padding-top:env(safe-area-inset-top,0px)}
+.nav img{height:18px;width:auto}
+.nav ul{list-style:none;display:flex;gap:1.6rem;margin:0;padding:0;align-items:center;font-size:.9rem}
+.nav ul a{text-decoration:none;color:var(--ice);opacity:.8}
+.nav ul a:hover{opacity:1}
+.nav .cta-s{background:var(--blue);color:#fff;opacity:1;padding:.45rem .9rem;border-radius:10px;font-weight:700}
+.nav .hide-m{display:none}
+@media (min-width:860px){.nav .hide-m{display:list-item}}
+
+/* 히어로 */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero .photo{position:absolute;inset:0;z-index:-2}
+.hero .photo img{width:100%;height:110%;object-fit:cover;object-position:62% 30%;will-change:transform}
+.hero .shade{position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(180deg,rgba(5,7,13,.55) 0%,rgba(5,7,13,.1) 30%,rgba(5,7,13,.55) 62%,var(--ink) 100%),
+  radial-gradient(120% 80% at 80% 10%,rgba(31,79,255,.25),transparent 60%)}
+@media (min-width:960px){
+  .hero .photo{left:42%}
+  .hero .shade{background:
+    linear-gradient(90deg,var(--ink) 40%,rgba(5,7,13,.6) 52%,rgba(5,7,13,.05) 75%),
+    linear-gradient(180deg,rgba(5,7,13,.4) 0%,transparent 30%,transparent 70%,var(--ink) 100%)}
+}
+.hero .inner{width:100%;padding-top:110px;padding-bottom:clamp(28px,7vh,72px)}
+.logo-stage{perspective:900px;width:min(560px,86vw);margin:0 0 clamp(26px,5vh,44px)}
+.logo-3d{position:relative;transform-style:preserve-3d;will-change:transform}
+.logo-3d img{width:100%;height:auto}
+.logo-3d .ghost{position:absolute;inset:0;transform:translateZ(-70px);filter:brightness(0) saturate(100%) invert(26%) sepia(97%) saturate(3780%) hue-rotate(228deg) brightness(101%) contrast(104%);opacity:.75}
+.logo-3d .front{position:relative;transform:translateZ(30px);filter:drop-shadow(0 10px 24px rgba(31,79,255,.35))}
+.hero h1{font-weight:900;font-size:clamp(2.05rem,7.4vw,4.4rem);line-height:1.12;letter-spacing:-.02em;margin:0;color:var(--white);text-wrap:balance;max-width:14ch}
+.hero h1 em{font-style:normal;color:var(--sky)}
+.hero .lead{margin:1.1rem 0 0;font-size:clamp(1rem,2.6vw,1.15rem);color:var(--ice);max-width:32ch;opacity:.92}
+.hero .acts{display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem 1.6rem;margin-top:1.8rem}
+.hero .meta{display:flex;flex-wrap:wrap;gap:.3rem .9rem;margin-top:2.4rem;font-family:var(--d);font-style:italic;font-weight:700;font-stretch:115%;font-size:.78rem;letter-spacing:.06em;color:var(--muted)}
+.hero .meta b{color:var(--sky);font-weight:800}
+.hero .vert{position:absolute;right:var(--gut);bottom:clamp(28px,7vh,72px);writing-mode:vertical-rl;font-family:var(--d);font-style:italic;font-weight:600;font-size:.74rem;letter-spacing:.2em;color:var(--muted);display:none}
+@media (min-width:700px){.hero .vert{display:block}}
+.hero .cap{position:absolute;right:var(--gut);top:84px;font-size:.72rem;color:var(--muted);letter-spacing:.04em;text-align:right;display:none}
+@media (min-width:960px){.hero .cap{display:block}}
+
+/* 트릭 띠 */
+.band{position:relative;margin:clamp(40px,8vw,90px) 0 0;transform:rotate(-2.2deg);background:var(--blue);overflow:hidden;padding:.85rem 0;border-block:1px solid #5b7dff}
+.band .track{display:flex;width:max-content;will-change:transform}
+.band span{font-family:var(--d);font-style:italic;font-weight:900;font-stretch:125%;font-size:clamp(1.3rem,4.4vw,2.4rem);line-height:1;color:#fff;white-space:nowrap;padding-right:1.2em}
+.band span i{font-style:normal;color:var(--ink);opacity:.55;margin-left:1.2em}
+
+/* 섹션 공통 */
+section.s{padding-top:clamp(72px,12vw,140px)}
+.s-head{display:grid;gap:.9rem;margin-bottom:clamp(28px,5vw,52px)}
+.s-head .k{font-size:.85rem;color:var(--sky);font-weight:700;display:flex;align-items:center;gap:.7rem}
+.s-head .k::before{content:"";width:28px;height:1px;background:var(--sky)}
+h2{font-weight:900;font-size:clamp(1.75rem,5.6vw,3rem);line-height:1.18;letter-spacing:-.02em;margin:0;color:var(--white);text-wrap:balance}
+.s-head p{margin:0;color:var(--muted);max-width:40ch}
+
+/* 종목 */
+.disc{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.disc > li{position:relative;border-bottom:1px solid var(--line);padding:clamp(24px,4vw,40px) 0;display:grid;gap:1.2rem;overflow:hidden}
+@media (min-width:860px){.disc > li{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem;align-items:center}.disc > li:nth-child(even) .pic{order:-1}}
+@media (min-width:860px){.disc > li .word{font-size:clamp(3rem,5vw,5.2rem)}}
+.disc .pic{margin:0;overflow:hidden;border-radius:4px;aspect-ratio:3/2;background:var(--ink-2)}
+.disc .pic img{width:100%;height:118%;object-fit:cover;filter:saturate(.75) contrast(1.05);transform:translateY(var(--py,0px)) scale(1.04);transition:filter .6s}
+.disc > li.on .pic img,.disc > li:hover .pic img{filter:saturate(1) contrast(1.05)}
+.disc .txt{display:grid;gap:1rem}
+.disc .word{font-family:var(--d);font-style:italic;font-weight:900;font-stretch:125%;font-size:clamp(2.4rem,10.5vw,7.2rem);white-space:nowrap;line-height:.86;letter-spacing:-.01em;color:transparent;-webkit-text-stroke:1.5px var(--line-2);transition:color .5s var(--ease),-webkit-text-stroke-color .5s;margin:0}
+.disc li.on .word,.disc li:hover .word{color:var(--white);-webkit-text-stroke-color:var(--white)}
+.disc .word small{display:block;font-size:.26em;letter-spacing:.04em;-webkit-text-stroke:0;color:var(--sky);margin-top:.5em;font-weight:700}
+.disc .body h3{margin:0;font-size:1.15rem;font-weight:900;color:var(--white);display:flex;gap:.7rem;align-items:baseline;flex-wrap:wrap}
+.disc .body h3 span{font-size:.8rem;font-weight:700;color:var(--go)}
+.disc .body p{margin:.35rem 0 .8rem;color:var(--ice)}
+.disc .tricks{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
+.disc .tricks li{display:block;padding-block:0;border:1px solid var(--line-2);border-radius:999px;padding:.2rem .75rem;font-size:.85rem;color:var(--sky);overflow:visible}
+
+/* 진행 방법 */
+.flow{list-style:none;margin:0;padding:0;counter-reset:f;display:grid;gap:0}
+.flow li{position:relative;padding:0 0 1.9rem 2.4rem;counter-increment:f}
+.flow li::before{content:"";position:absolute;left:7px;top:10px;bottom:-4px;width:2px;background:linear-gradient(var(--line-2),var(--line))}
+.flow li:last-child::before{display:none}
+.flow li::after{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;border-radius:50%;background:var(--ink);border:2px solid var(--sky)}
+.flow li:last-child::after{background:var(--sky)}
+.flow h3{margin:0;font-size:1.1rem;font-weight:900;color:var(--white)}
+.flow p{margin:.25rem 0 0;color:var(--muted)}
+@media (min-width:860px){
+  .flow{grid-template-columns:repeat(4,1fr);gap:1.4rem}
+  .flow li{padding:2.2rem 0 0}
+  .flow li::before{left:16px;right:-1.4rem;top:7px;bottom:auto;width:auto;height:2px;background:linear-gradient(90deg,var(--line-2),var(--line))}
+  .flow li::after{top:0}
+}
+
+/* 촬영 가이드 */
+.film{display:grid;gap:clamp(28px,5vw,56px);align-items:center}
+@media (min-width:860px){.film{grid-template-columns:minmax(0,.95fr) minmax(0,1fr)}}
+.film svg{width:100%;max-width:480px;height:auto}
+.rules{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rules li{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.rules b{color:var(--white);font-weight:900}
+.rules span{color:var(--muted)}
+.safety{margin:1.2rem 0 0;color:var(--danger);font-weight:700;font-size:.95rem}
+
+/* 가격 */
+.prices{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.prices li{border-bottom:1px solid var(--line)}
+.prices button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:.3rem 1.4rem;padding:1.4rem .2rem;align-items:center;transition:background .3s,padding .3s var(--ease)}
+.prices button:hover{background:linear-gradient(90deg,rgba(31,79,255,.12),transparent 70%);padding-left:.8rem}
+.prices button:focus-visible{outline:2px solid var(--sky);outline-offset:-2px}
+.prices .nm{font-weight:900;font-size:1.12rem;color:var(--white);display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.prices .tag{font-size:.74rem;font-weight:700;color:var(--ink);background:var(--go);border-radius:999px;padding:.1rem .55rem}
+.prices .ds{grid-column:1/2;color:var(--muted);font-size:.92rem}
+.prices .pr{grid-row:1/3;grid-column:2;font-family:var(--d);font-style:italic;font-weight:800;font-stretch:115%;font-size:clamp(1.6rem,5vw,2.6rem);line-height:1;color:var(--white);text-align:right;font-variant-numeric:tabular-nums}
+.prices .pr small{font-family:var(--f);font-style:normal;font-size:.95rem;color:var(--sky);margin-left:.15rem;font-weight:700}
+.prices li.feat .pr{color:var(--sky)}
+.fine{color:var(--muted);font-size:.88rem;margin:1rem 0 0}
+
+/* 피드백 샘플 */
+.fbwrap{display:grid;gap:clamp(28px,5vw,60px);align-items:center}
+@media (min-width:860px){.fbwrap{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+.sheet{background:var(--paper);color:var(--paper-ink);border-radius:6px;padding:clamp(20px,4vw,34px);transform:rotate(-1.2deg);box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.05);position:relative}
+.sheet::before{content:"";position:absolute;top:-14px;left:50%;width:90px;height:26px;transform:translateX(-50%) rotate(2deg);background:rgba(162,202,252,.55)}
+.sheet .hd{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;border-bottom:2px solid var(--paper-ink);padding-bottom:.6rem;margin-bottom:.4rem}
+.sheet .hd b{font-family:var(--d);font-style:italic;font-weight:900;font-stretch:120%;font-size:1rem;letter-spacing:.02em}
+.sheet .hd span{font-size:.78rem;color:#5b667f}
+.sheet dl{margin:0}
+.sheet dt{font-weight:900;font-size:.95rem;margin-top:1rem;display:flex;gap:.5rem;align-items:center}
+.sheet dt::before{content:"";width:10px;height:10px;background:var(--blue);border-radius:2px}
+.sheet dd{margin:.25rem 0 0;font-size:.94rem;color:#2a3349;line-height:1.65}
+.sheet .stamp{position:absolute;right:16px;bottom:14px;font-family:var(--d);font-style:italic;font-weight:900;font-size:.7rem;letter-spacing:.12em;color:#9aa6bd}
+.fbtext p{color:var(--muted);margin:.6rem 0 0}
+
+/* 코치 */
+.coach{display:grid;gap:clamp(24px,5vw,56px);align-items:end}
+@media (min-width:860px){.coach{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+.coach figure{margin:0 18px 0 0;position:relative;max-width:300px}
+@media (min-width:860px){.coach figure{max-width:420px}}
+.coach figure::before{content:"";position:absolute;inset:18px -18px -18px 18px;background:var(--blue);z-index:-1}
+.coach figure img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 0;filter:grayscale(.2) contrast(1.05)}
+.coach figcaption{font-size:.75rem;color:var(--muted);margin-top:1.8rem}
+.coach .nm{font-family:var(--d);font-style:italic;font-weight:900;font-stretch:125%;font-size:clamp(2.8rem,10vw,6rem);line-height:.9;margin:0;color:var(--white)}
+.coach .ko{color:var(--sky);font-weight:700;margin:.6rem 0 1.6rem}
+.cv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.cv li{display:grid;grid-template-columns:4.5rem 1fr;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--line)}
+.cv b{font-family:var(--d);font-style:italic;font-weight:800;color:var(--sky)}
+
+/* 신청서 */
+.apply{display:grid;gap:clamp(28px,5vw,64px)}
+@media (min-width:960px){.apply{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}.apply .aside{position:sticky;top:96px;align-self:start}}
+.aside p{color:var(--muted);margin:.8rem 0 0}
+.aside .mini{margin-top:1.6rem;border-top:1px solid var(--line);padding-top:1rem;font-size:.9rem;color:var(--muted)}
+form{display:grid;grid-template-columns:1fr;gap:26px 22px}
+@media (min-width:640px){form{grid-template-columns:1fr 1fr}}
+.field{display:flex;flex-direction:column;gap:.35rem;min-width:0;border:0;margin:0;padding:0}
+.full{grid-column:1/-1}
+label,legend{font-weight:700;font-size:.9rem;color:var(--sky);padding:0}
+.opt{font-weight:400;color:var(--muted)}
+.hint{font-size:.84rem;color:var(--muted);margin:0}
+input[type=text],input[type=tel],select,textarea{font:inherit;font-size:17px;color:var(--white);background:transparent;border:0;border-bottom:1.5px solid var(--line-2);border-radius:0;padding:.55rem 0;width:100%;min-height:46px;transition:border-color .25s}
+select{appearance:none;-webkit-appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23A2CAFC' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 4px center;padding-right:24px}
+select option{background:var(--ink-2);color:var(--ice)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sky)}
+input:focus-visible,select:focus-visible,textarea:focus-visible{box-shadow:0 2px 0 0 var(--sky)}
+input::placeholder,textarea::placeholder{color:#46557a}
+[aria-invalid=true]{border-color:var(--danger)!important}
+textarea{min-height:110px;resize:vertical;border:1.5px solid var(--line-2);border-radius:10px;padding:.8rem}
+.err{color:var(--danger);font-size:.84rem;min-height:1.2em;margin:0}
+.counter{font-size:.78rem;color:var(--muted);align-self:flex-end}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:.3rem}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.choice span{display:inline-flex;align-items:center;gap:.8rem;min-height:44px;padding:.45rem 1rem;border:1.5px solid var(--line-2);border-radius:999px;font-weight:700;font-size:.92rem;color:var(--ice);transition:background .2s,border-color .2s,color .2s}
+.choice input:checked+span{background:var(--white);border-color:var(--white);color:var(--ink)}
+.choice input:focus-visible+span{outline:2px solid var(--sky);outline-offset:2px}
+.choices.products{flex-direction:column}
+.choices.products .choice span{width:100%;justify-content:space-between;border-radius:12px}
+.choices.products .choice span em{font-style:italic;font-family:var(--d);font-weight:800;color:var(--sky)}
+.choices.products .choice input:checked+span em{color:var(--blue)}
+.child-box{grid-column:1/-1;display:grid;grid-template-columns:1fr;gap:22px;border-left:2px solid var(--blue);padding-left:16px}
+@media (min-width:640px){.child-box{grid-template-columns:1fr 1fr}}
+.consent{grid-column:1/-1;font-size:.88rem;display:flex;flex-direction:column;gap:.55rem;border-top:1px solid var(--line);padding-top:1.1rem}
+.consent ul{margin:0;padding-left:1.1rem;color:var(--muted)}
+.consent .title{font-weight:900;color:var(--white);margin:0}
+.check{display:flex;gap:.65rem;align-items:flex-start;color:var(--ice);font-weight:700;font-size:.93rem;cursor:pointer}
+.check input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--blue)}
+.hp{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
+.actions{grid-column:1/-1;display:flex;flex-direction:column;gap:.7rem}
+.actions .btn{width:100%;justify-content:center}
+@media (min-width:640px){.actions{flex-direction:row;align-items:center}.actions .btn{width:auto;min-width:240px}}
+.toast{grid-column:1/-1;border-radius:12px;padding:.9rem 1rem;font-weight:700}
+.toast.ok{background:rgba(95,227,161,.1);border:1.5px solid var(--go)}
+.toast.bad{background:rgba(255,154,143,.08);border:1.5px solid var(--danger)}
+.toast.info{background:var(--card);border:1.5px solid var(--sky)}
+.done{display:flex;flex-direction:column;gap:.6rem;padding:2rem 0}
+.done .big{font-family:var(--d);font-style:italic;font-weight:900;font-stretch:125%;font-size:clamp(2.4rem,9vw,4.4rem);line-height:.9;color:var(--white);margin:0}
+.done p{margin:0}
+
+/* 오프라인 */
+.off{margin-top:clamp(80px,12vw,150px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.off a{display:grid;gap:.5rem;padding:clamp(34px,6vw,64px) 0;text-decoration:none}
+@media (min-width:860px){.off a{grid-template-columns:1fr auto;align-items:center}}
+.off .t{font-weight:900;font-size:clamp(1.6rem,5vw,3rem);line-height:1.15;color:var(--white);letter-spacing:-.02em}
+.off .s{color:var(--muted)}
+.off .go{font-family:var(--d);font-style:italic;font-weight:900;font-stretch:125%;font-size:clamp(1.1rem,3vw,1.6rem);color:var(--sky);display:flex;align-items:center;gap:.6rem;transition:gap .3s var(--ease),color .3s}
+.off a:hover .go{gap:1.2rem;color:var(--white)}
+
+footer{padding:2.4rem 0 1.4rem;color:var(--muted);font-size:.82rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;align-items:center}
+footer img{height:16px;width:auto;opacity:.8}
+
+/* 스크롤 자전거 */
+.rider{position:fixed;left:0;right:0;bottom:0;z-index:35;height:58px;padding-bottom:env(safe-area-inset-bottom,0px);background:linear-gradient(180deg,rgba(5,7,13,0),rgba(5,7,13,.92) 45%);cursor:pointer;border:0;width:100%;font:inherit;color:inherit;text-align:left}
+.rider .road{position:absolute;left:var(--gut);right:calc(var(--gut) + 92px);bottom:14px;height:1px;background:repeating-linear-gradient(90deg,var(--line-2) 0 10px,transparent 10px 18px)}
+.rider .bike{position:absolute;left:0;bottom:0;width:58px;height:42px;will-change:transform}
+.rider .bike svg{width:100%;height:100%;overflow:visible}
+.rider .wheel{transform-box:fill-box;transform-origin:center}
+.rider .flag{position:absolute;right:var(--gut);bottom:10px;font-family:var(--d);font-style:italic;font-weight:900;font-stretch:120%;font-size:.8rem;letter-spacing:.06em;color:var(--muted);display:flex;align-items:center;gap:.4rem;transition:color .3s}
+.rider .flag i{display:inline-block;width:10px;height:14px;background:var(--muted);clip-path:polygon(0 0,100% 30%,0 60%);transition:background .3s}
+.rider.arrived .flag{color:var(--sky)}
+.rider.arrived .flag i{background:var(--sky);animation:wave .9s ease-in-out infinite}
+.rider.arrived .bike svg{animation:brake .7s var(--ease)}
+@keyframes wave{50%{transform:skewY(-12deg) scaleX(.85)}}
+@keyframes brake{0%{transform:rotate(0)}35%{transform:rotate(-14deg)}70%{transform:rotate(3deg)}100%{transform:rotate(0)}}
+.rider .tip{position:absolute;right:calc(var(--gut) + 100px);bottom:20px;font-size:.78rem;color:var(--sky);opacity:0;transform:translateY(4px);transition:opacity .4s,transform .4s}
+.rider.arrived .tip{opacity:1;transform:none}
+@media (max-width:520px){.rider .tip{display:none}}
+
+/* 등장 효과 */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .rider.arrived .bike svg,.rider.arrived .flag i{animation:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#apply">신청서로 바로 가기</a>
+<div class="grain" aria-hidden="true"></div>
+
+<nav class="nav" id="nav" aria-label="주요 메뉴">
+  <div class="wrap">
+    <a href="#top" aria-label="맨 위로"><img src="assets/logo.png" alt="RUPPELL BMX TEAM" width="124" height="18"></a>
+    <ul>
+      <li class="hide-m"><a href="#program">코칭 범위</a></li>
+      <li class="hide-m"><a href="#price">가격</a></li>
+      <li class="hide-m"><a href="#coach">코치</a></li>
+      <li><a class="offline-top" href="#" target="_blank" rel="noopener">오프라인 강습 ↗</a></li>
+      <li><a class="cta-s" href="#apply">신청</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="photo"><img src="assets/hero.jpg" alt="밤 스케이트파크에서 점프하는 BMX 라이더" fetchpriority="high"></div>
+  <div class="shade"></div>
+  <div class="wrap inner">
+    <div class="logo-stage" aria-hidden="true">
+      <div class="logo-3d" id="logo3d">
+        <img class="ghost" src="assets/logo.png" alt="">
+        <img class="front" src="assets/logo.png" alt="">
+      </div>
+    </div>
+    <h1>연습 영상만 보내세요.<br><em>코치가 영상으로 <span style="white-space:nowrap">봐 드려요.</span></em></h1>
+    <p class="lead">국가대표 출신 코치의 1:1 영상 피드백.<br>언제 어디서나, 합리적인 가격으로.</p>
+    <div class="acts">
+      <a class="btn" href="#apply">신청하기 <span class="arr">→</span></a>
+      <a class="link offline-top" href="#" target="_blank" rel="noopener">오프라인 강습 신청 <span class="arr">↗</span></a>
+    </div>
+    <p class="meta"><span>ONLINE COACHING</span><span>/</span><b>MTB</b><span>/</span><b>BMX FREESTYLE</b><span>/</span><b>BMX RACING</b></p>
+  </div>
+  <p class="vert">Heading to the top, staying at the top.</p>
+</header>
+
+<div class="band" aria-hidden="true">
+  <div class="track" id="band">
+    <span>BUNNYHOP<i>/</i>MANUAL<i>/</i>TAILWHIP<i>/</i>BARSPIN<i>/</i>360<i>/</i>BACKFLIP<i>/</i>GATE START<i>/</i>QUARTER AIR<i>/</i></span>
+    <span>BUNNYHOP<i>/</i>MANUAL<i>/</i>TAILWHIP<i>/</i>BARSPIN<i>/</i>360<i>/</i>BACKFLIP<i>/</i>GATE START<i>/</i>QUARTER AIR<i>/</i></span>
+  </div>
+</div>
+
+<main id="main">
+
+  <section class="s wrap" id="program" aria-labelledby="program-h">
+    <div class="s-head rv">
+      <p class="k">코칭 범위</p>
+      <h2 id="program-h">종목과 레벨에 맞춘<br>1:1 동작 분석</h2>
+    </div>
+    <ul class="disc">
+      <li class="rv">
+        <div class="txt">
+        <p class="word">MTB<small>FLAT TRICKS</small></p>
+        <div class="body">
+          <h3>MTB 평지 트릭 <span>입문 ~ 중급</span></h3>
+          <p>평지에서 완성하는 바이크 컨트롤</p>
+          <ul class="tricks"><li>스탠딩</li><li>홉핑</li><li>바니홉</li><li>메뉴얼</li><li>윌리</li><li>베이직 에어</li></ul>
+        </div>
+        </div>
+        <figure class="pic"><img src="assets/mtb.jpg" alt="평지에서 바니홉하는 MTB 라이더" loading="lazy" width="1200" height="800"></figure>
+      </li>
+      <li class="rv">
+        <div class="txt">
+        <p class="word">FREESTYLE<small>BMX</small></p>
+        <div class="body">
+          <h3>BMX 프리스타일 <span>입문 ~ 엘리트</span></h3>
+          <p>기본기부터 대회 런까지, 단계별 맞춤 코칭</p>
+          <ul class="tricks"><li>펌핑 · 메뉴얼 · 바니홉 등 기본기</li><li>베이직 에어 · 쿼터 에어</li><li>360 · Backflip 등 회전 기술</li><li>Barspin · Tailwhip 등 중급 기술</li><li>대회 런 구성 및 콤보 기술</li></ul>
+        </div>
+        </div>
+        <figure class="pic"><img src="assets/freestyle.jpg" alt="스케이트파크에서 테일휩하는 BMX 라이더" loading="lazy" width="1200" height="800"></figure>
+      </li>
+      <li class="rv">
+        <div class="txt">
+        <p class="word">RACING<small>BMX</small></p>
+        <div class="body">
+          <h3>BMX 레이싱 <span>입문 ~ 엘리트</span></h3>
+          <p>기본기부터 기록을 줄이는 상급 노하우까지</p>
+          <ul class="tricks"><li>펌핑 · 평지 기본기</li><li>점프 · 메뉴얼</li><li>게이트</li><li>대회 분석 및 보완점 찾기</li></ul>
+        </div>
+        </div>
+        <figure class="pic"><img src="assets/racing.jpg" alt="게이트에서 출발하는 BMX 레이싱 선수들" loading="lazy" width="1200" height="800"></figure>
+      </li>
+    </ul>
+  </section>
+
+  <section class="s wrap" aria-labelledby="flow-h">
+    <div class="s-head rv">
+      <p class="k">진행 방법</p>
+      <h2 id="flow-h">신청부터 피드백까지 4단계</h2>
+    </div>
+    <ol class="flow rv">
+      <li><h3>신청</h3><p>신청서 작성 후 코치가 개별 연락, 결제 안내</p></li>
+      <li><h3>영상 전송</h3><p>결제 확인 후 촬영 가이드에 맞춘 연습 영상 전송</p></li>
+      <li><h3>코치 피드백</h3><p>헤드 코치가 직접 분석한 교정 포인트와 연습 방법을 영상 또는 글로 전달</p></li>
+      <li><h3>연습 후 재전송</h3><p>교정 후 다시 촬영해 변화 확인</p></li>
+    </ol>
+  </section>
+
+  <section class="s wrap" aria-labelledby="film-h">
+    <div class="film">
+      <div class="rv">
+        <svg viewBox="0 0 320 236" role="img" aria-label="폰을 가로로 눕혀 옆에서 찍은 화면. 헬멧을 쓴 라이더가 자전거 위에 서 있고, 머리부터 두 바퀴까지 화면 안에 모두 들어와 있어요.">
+          <rect x="8" y="14" width="304" height="170" rx="22" fill="none" stroke="#D9EBFD" stroke-width="2.5"/>
+          <circle cx="18" cy="99" r="3" fill="#D9EBFD"/>
+          <rect x="26" y="26" width="270" height="146" rx="8" fill="#0a0f1c" stroke="#1c2a4a" stroke-width="2"/>
+          <g stroke="#1c2a4a" stroke-width="1" stroke-dasharray="3 4">
+            <line x1="116" y1="28" x2="116" y2="170"/><line x1="206" y1="28" x2="206" y2="170"/>
+            <line x1="28" y1="74" x2="294" y2="74"/><line x1="28" y1="123" x2="294" y2="123"/>
+          </g>
+          <circle cx="42" cy="41" r="4" fill="#ff9a8f"/>
+          <text x="51" y="45" fill="#ff9a8f" font-size="11" font-weight="700">REC</text>
+          <line x1="34" y1="152" x2="288" y2="152" stroke="#2A4A8A" stroke-width="2"/>
+          <g fill="none" stroke="#D9EBFD" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="122" cy="132" r="20"/><circle cx="200" cy="132" r="20"/>
+            <path d="M122 132 L156 130 L146 108 Z"/><path d="M146 108 L190 104 L193 114 L156 130"/><path d="M193 114 L200 132"/>
+            <path d="M190 104 L188 86 M183 85 L193 87"/><path d="M146 108 L146 104 M139 104 L153 103" stroke-width="3.5"/>
+            <circle cx="156" cy="130" r="5"/><path d="M142 130 L170 130" stroke-width="3"/>
+          </g>
+          <g fill="none" stroke="#A2CAFC" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M142 128 L154 112 L146 90"/><path d="M170 128 L168 106 L146 90"/><path d="M146 90 L170 69"/><path d="M170 69 L178 80 L187 87"/>
+          </g>
+          <circle cx="178" cy="57" r="8" fill="#A2CAFC"/>
+          <path d="M169 57 A9.5 9.5 0 0 1 188 55 L190 57 Z" fill="#1F4FFF" stroke="#D9EBFD" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M232 116 L268 116 M262 111 L268 116 L262 121" fill="none" stroke="#A2CAFC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="94" y="44" width="134" height="112" rx="6" fill="none" stroke="#5fe3a1" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="160" y="208" fill="#D9EBFD" font-size="13" font-weight="700" text-anchor="middle">가로 촬영 · 측면 3~5m 거리</text>
+          <text x="160" y="228" fill="#7f93b8" font-size="12" text-anchor="middle">머리부터 바퀴까지 화면 안에</text>
+        </svg>
+      </div>
+      <div class="rv">
+        <div class="s-head">
+          <p class="k">촬영 가이드</p>
+          <h2 id="film-h">정확한 분석을 위한<br>4가지 기준</h2>
+        </div>
+        <ul class="rules">
+          <li><b>측면 전신</b><span>폰을 가로로 고정, 머리부터 바퀴까지 화면 안에</span></li>
+          <li><b>10~20초</b><span>핵심 동작만 짧게</span></li>
+          <li><b>3회 반복</b><span>같은 기술 3회, 반복 동작 비교로 정확한 원인 분석</span></li>
+          <li><b>밝은 장소</b><span>역광을 피해 동작이 선명하게</span></li>
+        </ul>
+        <p class="safety">안전 필수 · 헬멧 착용, 차량과 보행자가 없는 안전한 장소에서 촬영</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="s wrap" id="price" aria-labelledby="price-h">
+    <div class="s-head rv">
+      <p class="k">가격</p>
+      <h2 id="price-h">필요한 만큼만 선택</h2>
+      <p>결제는 신청 후 개별 안내</p>
+    </div>
+    <ul class="prices rv" id="price-grid"></ul>
+    <p class="fine">시험 운영 가격으로, 추후 변경될 수 있습니다.</p>
+  </section>
+
+  <section class="s wrap" aria-labelledby="fb-h">
+    <div class="fbwrap">
+      <div class="fbtext rv">
+        <div class="s-head">
+          <p class="k">피드백 구성</p>
+          <h2 id="fb-h">영상 1건당<br>3가지 피드백 제공</h2>
+        </div>
+        <p>1개월 매일 코칭은 보완점 1개와 맞춤 연습 방법 1개로 간결하게 제공됩니다.</p>
+      </div>
+      <div class="sheet rv" role="figure" aria-label="피드백 예시">
+        <div class="hd"><b>RUPPELL · FEEDBACK</b><span>예시 · MTB 바니홉</span></div>
+        <dl>
+          <dt>보완점</dt>
+          <dd>지금 가장 먼저 고쳐야 할 동작과 원인</dd>
+          <dt>맞춤 연습 방법</dt>
+          <dd>보완점을 고치기 위한 연습 방법</dd>
+          <dt>추후 연습 방법</dt>
+          <dd>다음 단계로 넘어가기 위한 연습 방향</dd>
+        </dl>
+        <span class="stamp">HEAD COACH · J.LEE</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="s wrap" id="coach" aria-labelledby="coach-h">
+    <div class="coach">
+      <figure class="rv">
+        <img src="assets/coach.jpg" alt="헤드 코치 이지호" width="510" height="510" loading="lazy">
+      </figure>
+      <div class="rv">
+        <p class="k" style="color:var(--sky);font-weight:700;font-size:.85rem;margin:0 0 .8rem">국가대표 출신 헤드 코치 직접 분석</p>
+        <h2 id="coach-h" class="nm">JIHO<br>LEE</h2>
+        <p class="ko">이지호 헤드 코치</p>
+        <ul class="cv">
+          <li><b>2018</b><span>프리스타일 국가대표</span></li>
+          <li><b>2023</b><span>하계 청소년 국가대표 코치</span></li>
+          <li><b>—</b><span>전문스포츠지도사 2급</span></li>
+          <li><b>—</b><span>경희대 스포츠지도학과 출신</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="s wrap" id="apply" aria-labelledby="form-h">
+    <div class="apply">
+      <div class="aside">
+        <div class="s-head" style="margin-bottom:0">
+          <p class="k">신청하기</p>
+          <h2 id="form-h">작성 1분,<br>확인 후 개별 연락</h2>
+        </div>
+        <p>결제는 신청 후 개별 안내</p>
+        <p class="mini">문의 · Instagram <a href="https://www.instagram.com/ruppell_bmx_team/" target="_blank" rel="noopener">@ruppell_bmx_team</a></p>
+      </div>
+
+      <div>
+        <div id="setup-note" class="toast info" hidden style="margin-bottom:22px">지금은 연결 전 시험 모드예요. 신청서를 보내도 저장되지 않아요.</div>
+
+        <form id="form" novalidate>
+          <div class="field">
+            <label for="f-name">이름</label>
+            <input type="text" id="f-name" name="name" autocomplete="name" maxlength="20" placeholder="김루펠" aria-describedby="e-name">
+            <p class="err" id="e-name" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="f-phone">연락받을 휴대폰 번호</label>
+            <input type="tel" id="f-phone" name="phone" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-1234-5678" aria-describedby="e-phone">
+            <p class="err" id="e-phone" aria-live="polite"></p>
+          </div>
+
+          <fieldset class="field full">
+            <legend>수강 대상</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="target" value="본인" checked><span>본인</span></label>
+              <label class="choice"><input type="radio" name="target" value="자녀"><span>자녀</span></label>
+            </div>
+            <p class="hint">만 14세 미만은 보호자 신청</p>
+          </fieldset>
+
+          <div class="child-box" id="child-box" hidden>
+            <div class="field">
+              <label for="f-child">아이 이름</label>
+              <input type="text" id="f-child" name="childName" autocomplete="off" maxlength="20" placeholder="김루펠" aria-describedby="e-child">
+              <p class="err" id="e-child" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="f-age">아이 나이 (만 나이)</label>
+              <select id="f-age" name="childAge" aria-describedby="e-age"></select>
+              <p class="err" id="e-age" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-bike">종목</label>
+            <select id="f-bike" name="bike" aria-describedby="e-bike"></select>
+            <p class="err" id="e-bike" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="f-exp">라이딩 경력</label>
+            <select id="f-exp" name="exp">
+              <option value="처음">처음</option>
+              <option value="6개월 미만">6개월 미만</option>
+              <option value="6개월~1년">6개월 ~ 1년</option>
+              <option value="1~3년">1 ~ 3년</option>
+              <option value="3년 이상">3년 이상</option>
+            </select>
+          </div>
+
+          <fieldset class="field full" aria-describedby="e-skills">
+            <legend>배우고 싶은 기술 <span class="opt">(복수 선택)</span></legend>
+            <div class="choices" id="skill-choices"></div>
+            <p class="err" id="e-skills" aria-live="polite"></p>
+          </fieldset>
+
+          <div class="field full">
+            <label for="f-pain">지금 가장 막히는 점</label>
+            <textarea id="f-pain" name="pain" maxlength="500" placeholder="예: 바니홉 시 앞바퀴는 뜨는데 뒷바퀴가 따라 올라오지 않음" aria-describedby="e-pain"></textarea>
+            <span class="counter" id="pain-count">0 / 500</span>
+            <p class="err" id="e-pain" aria-live="polite"></p>
+          </div>
+
+          <fieldset class="field full" aria-describedby="e-product">
+            <legend>원하는 상품</legend>
+            <div class="choices products" id="product-choices"></div>
+            <p class="err" id="e-product" aria-live="polite"></p>
+          </fieldset>
+
+          <div class="hp" aria-hidden="true">
+            <label for="f-website">웹사이트</label>
+            <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="consent">
+            <p class="title">안전 약속</p>
+            <label class="check"><input type="checkbox" id="f-safety"> 헬멧을 착용하고, 차량과 보행자가 없는 안전한 장소에서 촬영합니다</label>
+            <p class="err" id="e-safety" aria-live="polite"></p>
+          </div>
+
+          <div class="consent">
+            <p class="title">개인정보 수집·이용 안내</p>
+            <ul>
+              <li>수집 항목: 이름, 휴대폰 번호, 자녀 이름·나이(자녀 신청 시), 라이딩 경력, 작성 내용</li>
+              <li>이용 목적: 코칭 상담 및 안내</li>
+              <li>보관 기간: 신청 취소 시 즉시 삭제, 취소하지 않아도 1년 후 삭제</li>
+              <li>연락처는 코치만 열람</li>
+            </ul>
+            <label class="check"><input type="checkbox" id="f-privacy"> 위 내용에 동의합니다. 만 14세 미만 자녀의 정보는 보호자인 본인이 작성했습니다</label>
+            <p class="err" id="e-privacy" aria-live="polite"></p>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn" id="submit">신청서 보내기</button>
+            <span class="hint">결제는 신청 후 개별 안내</span>
+          </div>
+          <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+        </form>
+
+        <div id="done" class="done" hidden tabindex="-1">
+          <p class="big">THANK YOU!</p>
+          <p><b>신청이 접수되었습니다.</b></p>
+          <p>확인 후 입력하신 번호로 연락드립니다.<br>결제 방법도 함께 안내드립니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="off" aria-label="오프라인 강습">
+    <div class="wrap">
+      <a id="offline-link" href="#" target="_blank" rel="noopener">
+        <span><span class="t">직접 만나서 배우고 싶다면</span><br><span class="s">RUPPELL BMX 아카데미 오프라인 정규 강습</span></span>
+        <span class="go">오프라인 강습 신청하러 가기 <span aria-hidden="true">↗</span></span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo.png" alt="RUPPELL BMX TEAM" width="110" height="16">
+    <span>RUPPELL BMX ACADEMY · 루펠 온라인 코칭 (시험 운영) · Instagram <a href="https://www.instagram.com/ruppell_bmx_team/" target="_blank" rel="noopener">@ruppell_bmx_team</a></span>
+  </div>
+</footer>
+
+<button class="rider" id="rider" type="button" aria-label="신청서로 이동">
+  <span class="road" aria-hidden="true"></span>
+  <span class="bike" id="rbike" aria-hidden="true">
+    <svg viewBox="0 0 64 46">
+      <g fill="none" stroke="#D9EBFD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <g class="wheel"><circle cx="14" cy="36" r="9"/><path d="M14 27v18M5 36h18"/></g>
+        <g class="wheel"><circle cx="50" cy="36" r="9"/><path d="M50 27v18M41 36h18"/></g>
+        <path d="M14 36 L29 35 L25 25 Z M25 25 L45 23 L47 27 L29 35 M47 27 L50 36 M45 23 L44 15 M41 14 L47 15"/>
+        <path d="M22 24 L29 23.5" stroke-width="3"/>
+      </g>
+      <g fill="none" stroke="#A2CAFC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M24 35 L30 27 L27 17"/><path d="M34 35 L34 25 L27 17"/><path d="M27 17 L38 8"/><path d="M38 8 L41 13 L45 15"/>
+      </g>
+      <circle cx="41" cy="3" r="4.2" fill="#1F4FFF" stroke="#D9EBFD" stroke-width="1.2"/>
+    </svg>
+  </span>
+  <span class="tip">여기서 신청 ↓</span>
+  <span class="flag"><i></i>APPLY</span>
+</button>
+
+<script>
+/* ---------- 움직임: 로고, 트릭 띠, 스크롤 자전거, 등장 효과 ---------- */
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var nav = document.getElementById("nav");
+
+  /* 로고: 마우스(폰은 손가락)를 따라 기울어져요 */
+  var logo = document.getElementById("logo3d"), hero = document.querySelector(".hero");
+  var tx = 0, ty = 0, cx = 0, cy = 0;
+  var lastMove = 0;
+  function aim(x, y){ var r = hero.getBoundingClientRect(); tx = (x - r.left) / r.width - .5; ty = (y - r.top) / r.height - .5; lastMove = performance.now(); }
+  if (!reduce){
+    hero.addEventListener("pointermove", function(e){ aim(e.clientX, e.clientY); });
+    hero.addEventListener("pointerleave", function(){ lastMove = 0; });
+    hero.addEventListener("touchmove", function(e){ var t = e.touches[0]; aim(t.clientX, t.clientY); }, {passive:true});
+    hero.addEventListener("touchend", function(){ lastMove = 0; });
+  }
+
+  /* 트릭 띠: 스크롤 속도에 따라 빨라져요 */
+  var band = document.getElementById("band"), bx = 0, lastY = window.scrollY, vel = 0;
+
+  /* 스크롤 자전거 */
+  var rider = document.getElementById("rider"), rbike = document.getElementById("rbike");
+  var wheels = rbike.querySelectorAll(".wheel"), apply = document.getElementById("apply");
+  var bxPos = 0, spin = 0, arrived = false;
+  var heroImg = document.querySelector(".hero .photo img"), pics = document.querySelectorAll(".disc .pic");
+  rider.addEventListener("click", function(){ apply.scrollIntoView({behavior: reduce ? "auto" : "smooth"}); });
+
+  function frame(){
+    var y = window.scrollY;
+    vel += ((y - lastY) - vel) * .2; lastY = y;
+    nav.classList.toggle("solid", y > 40);
+
+    if (!reduce){
+      var now = performance.now();
+      if (now - lastMove > 1800){ tx = Math.sin(now / 1400) * .32; ty = Math.cos(now / 1900) * .18; }
+      cx += (tx - cx) * .07; cy += (ty - cy) * .07;
+      var sk = Math.max(-6, Math.min(6, vel * .15));
+      logo.style.transform = "rotateY(" + (cx * 38).toFixed(2) + "deg) rotateX(" + (-cy * 26).toFixed(2) + "deg) translate3d(" + (cx * 30).toFixed(1) + "px," + (cy * 18).toFixed(1) + "px,0) skewX(" + (-sk * .4).toFixed(2) + "deg)";
+      var half = band.scrollWidth / 2;
+      bx -= .6 + Math.min(14, Math.abs(vel) * .25);
+      if (bx <= -half) bx += half;
+      band.style.transform = "translate3d(" + bx.toFixed(1) + "px,0,0)";
+      if (y < window.innerHeight * 1.2) heroImg.style.transform = "translate3d(0," + (y * .22).toFixed(1) + "px,0)";
+      for (var k = 0; k < pics.length; k++){
+        var r = pics[k].getBoundingClientRect();
+        if (r.bottom > 0 && r.top < window.innerHeight){
+          var c = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
+          pics[k].style.setProperty("--py", (-c * 40 - 20).toFixed(1) + "px");
+        }
+      }
+    }
+
+    var road = rider.querySelector(".road").getBoundingClientRect();
+    var stop = apply.getBoundingClientRect().top + y - window.innerHeight * .55;
+    var p = Math.max(0, Math.min(1, y / Math.max(1, stop)));
+    var target = road.left + p * (road.width - 40) - 10;
+    var prev = bxPos;
+    bxPos += (target - bxPos) * (reduce ? 1 : .12);
+    spin += (bxPos - prev) * 6;
+    rbike.style.transform = "translate3d(" + bxPos.toFixed(1) + "px,0,0)";
+    if (!reduce) for (var i = 0; i < wheels.length; i++) wheels[i].style.transform = "rotate(" + spin.toFixed(1) + "deg)";
+    var nowArrived = p >= 1;
+    if (nowArrived !== arrived){ arrived = nowArrived; rider.classList.toggle("arrived", arrived); }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  /* 섹션 등장 효과 */
+  var els = document.querySelectorAll(".rv");
+  if ("IntersectionObserver" in window && !reduce){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }); }, {rootMargin:"0px 0px -10% 0px"});
+    els.forEach(function(el){ io.observe(el); });
+  } else els.forEach(function(el){ el.classList.add("in"); });
+
+  /* 종목 줄: 화면 가운데 오면 글자가 채워져요 (폰에서도 보이게) */
+  if ("IntersectionObserver" in window){
+    var io2 = new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle("on", e.isIntersecting); }); }, {rootMargin:"-42% 0px -42% 0px"});
+    document.querySelectorAll(".disc > li").forEach(function(li){ io2.observe(li); });
+  }
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var LOADED_AT = Date.now();
+  var MIN_FILL_MS = 5000;                 // 페이지 열고 5초 안에 보내면 사람이 아니라고 봐요
+  var STORE_KEY = "ruppell_oc_v1";        // 같은 브라우저 연속 제출 제한 기록
+  var token = "", tokenAt = 0;
+
+  function won(n){ return n.toLocaleString("ko-KR"); }
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  /* ---------- 가격표와 상품 선택지 ---------- */
+  var grid = $("price-grid"), pc = $("product-choices");
+  PRODUCTS.forEach(function(p){
+    var li = el("li", p.badge ? "feat" : null), bt = document.createElement("button");
+    bt.type = "button";
+    var nm = el("span", "nm", p.name); if (p.badge) nm.appendChild(el("span", "tag", p.badge));
+    var pr = el("span", "pr", won(p.price)); pr.appendChild(el("small", null, "원"));
+    bt.appendChild(nm); bt.appendChild(el("span", "ds", p.desc)); bt.appendChild(pr);
+    bt.setAttribute("aria-label", p.name + " " + won(p.price) + "원, 이 상품으로 신청하기");
+    bt.addEventListener("click", function(){
+      var r = document.querySelector('input[name=product][value="' + p.id + '"]'); if (r) r.checked = true;
+      $("apply").scrollIntoView({behavior:"smooth"});
+      setTimeout(function(){ $("f-name").focus({preventScroll:true}); }, 600);
+    });
+    li.appendChild(bt); grid.appendChild(li);
+
+    var lab = el("label", "choice"), inp = document.createElement("input");
+    inp.type = "radio"; inp.name = "product"; inp.value = p.id;
+    var sp = el("span", null, p.name + (p.badge ? " (" + p.badge + ")" : "")); sp.appendChild(el("em", null, won(p.price) + "원"));
+    lab.appendChild(inp); lab.appendChild(sp); pc.appendChild(lab);
+  });
+
+  $("offline-link").href = OFFLINE_URL;
+  document.querySelectorAll(".offline-top").forEach(function(a){ a.href = OFFLINE_URL; });
+
+  /* ---------- 종목과 기술 선택지 (Code.gs 의 DISCIPLINES 와 똑같이 맞춰요) ---------- */
+  var DISCIPLINES = [
+    { name: "MTB",            skills: ["스탠딩", "홉핑", "바니홉", "메뉴얼", "윌리", "베이직 에어"] },
+    { name: "BMX 프리스타일", skills: ["기본기 (펌핑·메뉴얼·바니홉)", "베이직 에어·쿼터 에어", "회전 기술 (360·Backflip)", "중급 기술 (Barspin·Tailwhip)", "대회 런 구성·콤보"] },
+    { name: "BMX 레이싱",     skills: ["펌핑·평지 기본기", "점프·메뉴얼", "게이트", "대회 분석·보완점"] },
+    { name: "기타",           skills: [] }
+  ];
+  var bikeSel = $("f-bike");
+  bikeSel.appendChild(new Option("종목을 골라 주세요", ""));
+  DISCIPLINES.forEach(function(d){ bikeSel.appendChild(new Option(d.name, d.name)); });
+  function renderSkills(){
+    var box = $("skill-choices"); box.textContent = "";
+    var d = DISCIPLINES.filter(function(x){ return x.name === bikeSel.value; })[0];
+    if (!d){ box.appendChild(el("p", "hint", "종목을 먼저 선택해 주세요.")); return; }
+    d.skills.concat(["기타"]).forEach(function(s){
+      var lab = el("label", "choice"), inp = document.createElement("input");
+      inp.type = "checkbox"; inp.name = "skills"; inp.value = s;
+      lab.appendChild(inp); lab.appendChild(el("span", null, s)); box.appendChild(lab);
+    });
+  }
+  bikeSel.addEventListener("change", renderSkills);
+  renderSkills();
+
+  /* ---------- 나이 선택지 ---------- */
+  var age = $("f-age");
+  age.appendChild(new Option("나이를 골라 주세요", ""));
+  for (var a = 4; a <= 18; a++) age.appendChild(new Option("만 " + a + "세", String(a)));
+
+  /* ---------- 본인/자녀 ---------- */
+  function syncTarget(){
+    var child = document.querySelector("input[name=target]:checked").value === "자녀";
+    $("child-box").hidden = !child;
+    $("f-name").previousElementSibling.textContent = child ? "보호자 이름" : "이름";
+  }
+  document.querySelectorAll("input[name=target]").forEach(function(r){ r.addEventListener("change", syncTarget); });
+  syncTarget();
+
+  /* ---------- 휴대폰 자동 하이픈 ---------- */
+  $("f-phone").addEventListener("input", function(e){
+    var d = e.target.value.replace(/\D/g, "").slice(0, 11);
+    e.target.value = d.length < 4 ? d : d.length < 8 ? d.slice(0,3) + "-" + d.slice(3) : d.slice(0,3) + "-" + d.slice(3, d.length - 4) + "-" + d.slice(-4);
+  });
+
+  $("f-pain").addEventListener("input", function(e){ $("pain-count").textContent = e.target.value.length + " / 500"; });
+
+  /* ---------- 1차 필터 (서버 Code.gs 와 같은 규칙) ---------- */
+  var BAD_WORDS = ["test","tester","asdf","qwer","qwerty","zxcv","abcd","admin","aaaa","테스트","없음","모름","장난"];
+  function badName(s){
+    var t = (s || "").replace(/\s+/g, "");
+    if (t.length < 2 || t.length > 20) return true;
+    if (!/^[가-힣a-zA-Z]+$/.test(t)) return true;                 // 자음/모음만, 숫자, 기호는 안 돼요
+    if (/^(.)\1+$/i.test(t)) return true;                          // 같은 글자 반복
+    if (/^[a-zA-Z]+$/.test(t) && !/[aeiouy]/i.test(t)) return true; // 영문인데 모음이 없음 (예: qwrt)
+    var low = t.toLowerCase();
+    for (var i = 0; i < BAD_WORDS.length; i++) if (low.indexOf(BAD_WORDS[i]) >= 0) return true;
+    return false;
+  }
+  function badPhone(p){
+    if (!/^01[016789]-\d{3,4}-\d{4}$/.test(p)) return true;
+    var d = p.replace(/\D/g, "").slice(3);
+    if (/^(\d)\1+$/.test(d)) return true;           // 0000-0000 같은 번호
+    if (d === "12345678" || d === "1234567") return true;
+    return false;
+  }
+  function badText(s){
+    var t = (s || "").replace(/\s+/g, "");
+    if (t.length < 10) return true;
+    if (/^(.)\1+$/.test(t)) return true;
+    if ((t.match(/[가-힣a-zA-Z]/g) || []).length < 5) return true; // 자음·모음·숫자·기호뿐인 글
+    return false;
+  }
+
+  var FIELDS = ["name","phone","child","age","bike","skills","pain","product","safety","privacy"];
+  var INPUT_OF = {name:"f-name",phone:"f-phone",child:"f-child",age:"f-age",bike:"f-bike",pain:"f-pain"};
+  function setErr(k, msg){
+    var e = $("e-" + k); if (e) e.textContent = msg || "";
+    if (INPUT_OF[k]) $(INPUT_OF[k]).setAttribute("aria-invalid", msg ? "true" : "false");
+  }
+
+  function collect(){
+    return {
+      name: $("f-name").value.trim(),
+      phone: $("f-phone").value.trim(),
+      target: document.querySelector("input[name=target]:checked").value,
+      childName: $("f-child").value.trim(),
+      childAge: $("f-age").value,
+      bike: $("f-bike").value,
+      exp: $("f-exp").value,
+      skills: Array.prototype.map.call(document.querySelectorAll("input[name=skills]:checked"), function(c){ return c.value; }),
+      pain: $("f-pain").value.trim(),
+      product: (document.querySelector("input[name=product]:checked") || {}).value || "",
+      productPrice: "",
+      safety: $("f-safety").checked,
+      privacy: $("f-privacy").checked,
+      website: $("f-website").value
+    };
+  }
+
+  function validate(v){
+    var errs = {};
+    var who = v.target === "자녀" ? "보호자 이름" : "이름";
+    if (!v.name) errs.name = who + "을 적어 주세요";
+    else if (badName(v.name)) errs.name = who + "을 한글이나 영문으로 정확히 적어 주세요";
+    if (!v.phone) errs.phone = "휴대폰 번호를 적어 주세요";
+    else if (badPhone(v.phone)) errs.phone = "휴대폰 번호를 010-1234-5678처럼 정확히 적어 주세요";
+    if (v.target === "자녀"){
+      if (!v.childName) errs.child = "아이 이름을 적어 주세요";
+      else if (badName(v.childName)) errs.child = "아이 이름을 한글이나 영문으로 정확히 적어 주세요";
+      if (!v.childAge) errs.age = "아이 나이를 골라 주세요";
+    }
+    if (!v.bike) errs.bike = "종목을 골라 주세요";
+    if (!v.skills.length) errs.skills = v.bike ? "배우고 싶은 기술을 하나 이상 골라 주세요" : "종목을 먼저 선택해 주세요";
+    if (v.pain.replace(/\s+/g,"").length < 10) errs.pain = "막히는 점을 10자 이상 작성해 주세요. 자세할수록 정확한 분석이 가능합니다";
+    else if (badText(v.pain)) errs.pain = "막히는 점을 문장으로 적어 주세요";
+    if (!v.product) errs.product = "원하는 상품을 골라 주세요";
+    if (!v.safety) errs.safety = "안전 약속에 체크해 주세요";
+    if (!v.privacy) errs.privacy = "개인정보 수집·이용에 동의해 주세요";
+    FIELDS.forEach(function(k){ setErr(k, errs[k]); });
+    return errs;
+  }
+
+  /* ---------- 같은 브라우저 연속 제출 제한 ---------- */
+  function readStore(){ try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { return {}; } }
+  function writeStore(s){ try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch (e) {} }
+  function rateLimited(){
+    var s = readStore(), now = Date.now();
+    s.tries = (s.tries || []).filter(function(t){ return now - t < 60000; });
+    if (s.lastOk && now - s.lastOk < 10 * 60000) return "이미 접수된 신청이 있습니다. 수정 사항은 문자 또는 인스타그램 DM으로 알려 주세요.";
+    if (s.tries.length >= 5) return "요청이 너무 많습니다. 1분 후 다시 시도해 주세요.";
+    s.tries.push(now); writeStore(s);
+    return "";
+  }
+
+  /* ---------- 서버 토큰 (봇 방지) ---------- */
+  function getToken(){
+    if (!APPS_SCRIPT_URL) return Promise.resolve();
+    return fetch(APPS_SCRIPT_URL + "?action=token", {method:"GET"})
+      .then(function(r){ return r.json(); })
+      .then(function(j){ if (j && j.token){ token = j.token; tokenAt = Date.now(); } })
+      .catch(function(){});
+  }
+  function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+
+  function toast(kind, msg){ var t = $("toast"); t.className = "toast " + kind; t.textContent = msg; t.hidden = !msg; }
+
+  function showDone(){
+    $("form").hidden = true; $("setup-note").hidden = true;
+    $("done").hidden = false; $("done").focus();
+  }
+
+  if (!APPS_SCRIPT_URL) $("setup-note").hidden = false;
+  getToken();
+
+  var sending = false;
+  $("form").addEventListener("submit", function(e){
+    e.preventDefault();
+    if (sending) return;
+    toast("", "");
+    var v = collect();
+
+    // 봇이 숨은 칸을 채웠거나, 너무 빨리 보냈으면 조용히 끝내요 (성공처럼 보이게)
+    if (v.website || Date.now() - LOADED_AT < MIN_FILL_MS){ showDone(); return; }
+
+    var errs = validate(v), keys = Object.keys(errs);
+    if (keys.length){
+      var first = $("e-" + keys[0]);
+      if (first) first.closest(".field, .consent, fieldset").scrollIntoView({block:"center"});
+      if (INPUT_OF[keys[0]]) $(INPUT_OF[keys[0]]).focus({preventScroll:true});
+      return;
+    }
+    var limit = rateLimited();
+    if (limit){ toast("bad", limit); return; }
+
+    var p = PRODUCTS.filter(function(x){ return x.id === v.product; })[0];
+    v.productPrice = p ? won(p.price) + "원" : "";
+
+    if (!APPS_SCRIPT_URL){
+      console.log("[시험 모드] 보낼 내용:", v);
+      toast("info", "[시험 모드] 입력 검사 통과. 신청은 저장되지 않았습니다.");
+      return;
+    }
+
+    sending = true;
+    var btn = $("submit"); btn.disabled = true; btn.textContent = "보내는 중…";
+    (token ? Promise.resolve() : getToken())
+      .then(function(){
+        if (!token) throw new Error("no-token");
+        var gap = MIN_FILL_MS + 500 - (Date.now() - tokenAt);
+        return gap > 0 ? wait(gap) : null;
+      })
+      .then(function(){
+        delete v.website;
+        v.token = token;
+        // Content-Type 을 따로 정하지 않아야(text/plain) 구글 서버가 막지 않아요
+        return fetch(APPS_SCRIPT_URL, {method:"POST", body: JSON.stringify(v)});
+      })
+      .then(function(r){ return r.json(); })
+      .then(function(res){
+        if (res && res.ok){
+          var s = readStore(); s.lastOk = Date.now(); writeStore(s);
+          showDone();
+          return;
+        }
+        var code = res && res.code;
+        if (code === "duplicate") toast("info", "이미 신청된 번호입니다. 곧 연락드리겠습니다. 수정 사항은 문자 또는 인스타그램 DM으로 알려 주세요.");
+        else if (code === "invalid" && res.field){ setErr(res.field, res.message || "다시 확인해 주세요"); toast("bad", "입력 내용을 확인해 주세요."); }
+        else if (code === "busy") toast("bad", "신청이 몰리고 있습니다. 잠시 후 다시 시도해 주세요.");
+        else if (code === "expired"){ token = ""; getToken(); toast("bad", "페이지 유효 시간이 지났습니다. 한 번 더 눌러 주세요."); }
+        else toast("bad", "전송에 실패했습니다. 잠시 후 다시 시도해 주세요.");
+      })
+      .catch(function(){
+        toast("bad", "전송에 실패했습니다. 인터넷 연결을 확인해 주세요. 계속 실패하면 인스타그램 @ruppell_bmx_team 으로 DM 주세요.");
+      })
+      .then(function(){ sending = false; btn.disabled = false; btn.textContent = "신청서 보내기"; });
+  });
+})();
+</script>
+</body>
+</html>
