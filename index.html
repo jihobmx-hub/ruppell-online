@@ -94,7 +94,7 @@ a{color:inherit}
 .logo-stage{perspective:900px;width:min(560px,86vw);margin:0 0 clamp(26px,5vh,44px)}
 .logo-3d{position:relative;transform-style:preserve-3d;will-change:transform}
 .logo-3d img{width:100%;height:auto}
-.logo-3d .ghost{position:absolute;inset:0;transform:translateZ(-70px);filter:brightness(0) saturate(100%) invert(26%) sepia(97%) saturate(3780%) hue-rotate(228deg) brightness(101%) contrast(104%);opacity:.75}
+.logo-3d .ghost{position:absolute;inset:0;transform:translateZ(-70px);background:var(--blue);-webkit-mask:url("assets/logo.png") center/100% 100% no-repeat;mask:url("assets/logo.png") center/100% 100% no-repeat;opacity:.9}
 .logo-3d .front{position:relative;transform:translateZ(30px);filter:drop-shadow(0 10px 24px rgba(31,79,255,.35))}
 .hero h1{font-weight:900;font-size:clamp(2.05rem,7.4vw,4.4rem);line-height:1.12;letter-spacing:-.02em;margin:0;color:var(--white);text-wrap:balance;max-width:14ch}
 .hero h1 em{font-style:normal;color:var(--sky)}
@@ -318,7 +318,7 @@ footer img{height:16px;width:auto;opacity:.8}
   <div class="wrap inner">
     <div class="logo-stage" aria-hidden="true">
       <div class="logo-3d" id="logo3d">
-        <img class="ghost" src="assets/logo.png" alt="">
+        <span class="ghost"></span>
         <img class="front" src="assets/logo.png" alt="">
       </div>
     </div>
