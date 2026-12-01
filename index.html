@@ -17,11 +17,13 @@
    ================================================================ */
 const APPS_SCRIPT_URL = "";
 const OFFLINE_URL = "https://jihobmx-hub.github.io/ruppell/";
+// 비시즌 특가: 시즌이 시작되면 아래 season 가격(시즌 정가)으로 실제로 바꿔야 해요.
+const SEASON = { start: "2027년 3월 1일", until: "2027년 2월 28일" };
 const PRODUCTS = [
-  { id: "one",   name: "1건 피드백",      en: "SINGLE",        price: 18000,  desc: "영상 1건 정밀 피드백. 처음이라면 가볍게 시작." },
-  { id: "three", name: "3건 묶음",        en: "PACK OF 3",     price: 45000,  desc: "교정 → 재촬영 → 재확인. 변화를 직접 확인하는 구성." },
-  { id: "five",  name: "5건 묶음",        en: "PACK OF 5",     price: 69000,  desc: "기술 하나를 완성까지. 건당 가장 합리적인 묶음." },
-  { id: "daily", name: "1개월 매일 코칭", en: "DAILY 1 MONTH", price: 149000, desc: "1개월간 하루 1건. 보완점 1개 + 맞춤 연습 방법 1개로 매일 교정.", badge: "월 5명 한정" }
+  { id: "one",   name: "1건 피드백",      en: "SINGLE",        price: 18000,  season: 21000,  count: 1,  desc: "영상 1건 정밀 피드백. 처음이라면 가볍게 시작." },
+  { id: "three", name: "3건 묶음",        en: "PACK OF 3",     price: 45000,  season: 53000,  count: 3,  desc: "교정 → 재촬영 → 재확인. 변화를 직접 확인하는 구성." },
+  { id: "five",  name: "5건 묶음",        en: "PACK OF 5",     price: 69000,  season: 81000,  count: 5,  desc: "기술 하나를 완성까지. 건당 가장 합리적인 묶음." },
+  { id: "daily", name: "1개월 매일 코칭", en: "DAILY 1 MONTH", price: 149000, season: 175000, count: 30, desc: "1개월간 하루 1건. 보완점 1개 + 맞춤 연습 방법 1개로 매일 교정.", badge: "월 5명 한정" }
 ];
 </script>
 
@@ -175,6 +177,16 @@ h2{font-weight:900;font-size:clamp(1.75rem,5.6vw,3rem);line-height:1.18;letter-s
 .prices .pr{grid-row:1/3;grid-column:2;font-family:var(--d);font-style:normal;font-weight:800;font-size:clamp(1.6rem,5vw,2.6rem);line-height:1;color:var(--white);text-align:right;font-variant-numeric:tabular-nums}
 .prices .pr small{font-family:var(--f);font-style:normal;font-size:.95rem;color:var(--sky);margin-left:.15rem;font-weight:700}
 .prices li.feat .pr{color:var(--sky)}
+.season-pill{display:inline-block;font-size:.8rem;font-weight:800;color:#fff;background:var(--blue);border-radius:999px;padding:.15rem .7rem;margin-right:.3rem}
+.prices button{grid-template-rows:auto 1fr;align-items:start}
+.prices .ds{align-self:start}
+.prices .nm{align-self:end}
+.prices .prbox{grid-row:1/3;grid-column:2;align-self:center;display:flex;flex-direction:column;align-items:flex-end;gap:.3rem}
+.prices .prbox .pr{grid-row:auto;grid-column:auto}
+.prices .was{font-size:.82rem;color:var(--muted);white-space:nowrap}
+.prices .was b{font-weight:700;color:var(--ice)}
+.prices .offp{font-size:.74rem;font-weight:800;color:var(--ink);background:var(--sky);border-radius:999px;padding:.1rem .55rem;white-space:nowrap}
+.prices .save{display:inline-block;white-space:nowrap;margin-top:.15rem;font-size:.8rem;font-weight:800;color:var(--go);border:1px solid var(--go);border-radius:999px;padding:.08rem .6rem;background:rgba(95,227,161,.08)}
 .fine{color:var(--muted);font-size:.88rem;margin:1rem 0 0}
 
 /* 피드백 샘플 */
@@ -445,10 +457,10 @@ footer img{height:16px;width:auto;opacity:.8}
     <div class="s-head rv">
       <p class="k">가격</p>
       <h2 id="price-h">필요한 만큼만 선택</h2>
-      <p>결제는 신청 후 개별 안내</p>
+      <p><b class="season-pill">비시즌 특가</b> <span id="season-line"></span></p>
     </div>
     <ul class="prices rv" id="price-grid"></ul>
-    <p class="fine">시험 운영 가격으로, 추후 변경될 수 있습니다.</p>
+    <p class="fine" id="season-fine"></p>
   </section>
 
   <section class="s wrap" aria-labelledby="fb-h">
@@ -757,7 +769,20 @@ footer img{height:16px;width:auto;opacity:.8}
     bt.type = "button";
     var nm = el("span", "nm", p.name); if (p.badge) nm.appendChild(el("span", "tag", p.badge));
     var pr = el("span", "pr", won(p.price)); pr.appendChild(el("small", null, "원"));
-    bt.appendChild(nm); bt.appendChild(el("span", "ds", p.desc)); bt.appendChild(pr);
+    var box = el("span", "prbox");
+    if (p.season){
+      var was = el("span", "was", "시즌 정가 "); was.appendChild(el("b", null, won(p.season) + "원")); box.appendChild(was);
+    }
+    box.appendChild(pr);
+    if (p.season) box.appendChild(el("span", "offp", "비시즌 특가 " + Math.round((1 - p.price / p.season) * 100) + "%↓"));
+    var ds = el("span", "ds", p.desc);
+    if (p.count > 1){
+      var per = Math.round(p.price / p.count / 100) * 100;
+      var save = Math.round((1 - per / PRODUCTS[0].price) * 100);
+      ds.appendChild(document.createElement("br"));
+      ds.appendChild(el("span", "save", p.id === "daily" ? "매일 보내면 건당 약 " + won(per) + "원" : "건당 " + won(per) + "원 · " + save + "% 절약"));
+    }
+    bt.appendChild(nm); bt.appendChild(ds); bt.appendChild(box);
     bt.setAttribute("aria-label", p.name + " " + won(p.price) + "원, 이 상품으로 신청하기");
     bt.addEventListener("click", function(){
       var r = document.querySelector('input[name=product][value="' + p.id + '"]'); if (r) r.checked = true;
@@ -773,6 +798,8 @@ footer img{height:16px;width:auto;opacity:.8}
   });
 
   $("offline-link").href = OFFLINE_URL;
+  $("season-line").textContent = SEASON.until + "까지 신청 시 적용";
+  $("season-fine").textContent = "비시즌 특가는 " + SEASON.until + "까지 신청한 분께 적용되며, " + SEASON.start + " 시즌 시작부터 시즌 정가로 바뀝니다.";
   $("from-price").textContent = won(Math.min.apply(null, PRODUCTS.map(function(p){ return p.price; }))) + "원";
   document.querySelectorAll(".offline-top").forEach(function(a){ a.href = OFFLINE_URL; });
 
