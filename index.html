@@ -1068,7 +1068,7 @@ footer img{height:16px;width:auto;opacity:.8}
 
   function showDone(){
     $("form").hidden = true; $("setup-note").hidden = true;
-    track("form_submit"); $("done").hidden = false; $("done").focus();
+    $("done").hidden = false; $("done").focus();
   }
 
   if (!APPS_SCRIPT_URL) $("setup-note").hidden = false;
@@ -1121,6 +1121,7 @@ footer img{height:16px;width:auto;opacity:.8}
       .then(function(res){
         if (res && res.ok){
           var s = readStore(); s.lastOk = Date.now(); writeStore(s);
+          track("form_submit");  // 실제로 시트에 저장된 신청만 셉니다
           showDone();
           return;
         }
