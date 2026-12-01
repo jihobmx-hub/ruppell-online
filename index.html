@@ -96,9 +96,11 @@ a{color:inherit}
 .logo-3d img{width:100%;height:auto}
 .logo-3d .ghost{position:absolute;inset:0;transform:translateZ(-70px);background:var(--blue);-webkit-mask:url("assets/logo.png") center/100% 100% no-repeat;mask:url("assets/logo.png") center/100% 100% no-repeat;opacity:.9}
 .logo-3d .front{position:relative;transform:translateZ(30px);filter:drop-shadow(0 10px 24px rgba(31,79,255,.35))}
-.hero h1{font-weight:900;font-size:clamp(2.05rem,7.4vw,4.4rem);line-height:1.12;letter-spacing:-.02em;margin:0;color:var(--white);text-wrap:balance;max-width:14ch}
+.hero h1{font-weight:900;font-size:clamp(1.75rem,8.2vw,4.4rem);line-height:1.12;letter-spacing:-.02em;margin:0;color:var(--white)}
 .hero h1 em{font-style:normal;color:var(--sky)}
 .hero .lead{margin:1.1rem 0 0;font-size:clamp(1rem,2.6vw,1.15rem);color:var(--ice);max-width:32ch;opacity:.92}
+.hero .from{margin:.9rem 0 0;font-size:.95rem;color:var(--muted)}
+.hero .from b{font-family:var(--d);font-style:italic;font-weight:800;font-size:1.35em;color:var(--white);margin-right:.15rem}
 .hero .acts{display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem 1.6rem;margin-top:1.8rem}
 .hero .meta{display:flex;flex-wrap:wrap;gap:.3rem .9rem;margin-top:2.4rem;font-family:var(--d);font-style:italic;font-weight:700;font-stretch:115%;font-size:.78rem;letter-spacing:.06em;color:var(--muted)}
 .hero .meta b{color:var(--sky);font-weight:800}
@@ -322,13 +324,14 @@ footer img{height:16px;width:auto;opacity:.8}
         <img class="front" src="assets/logo.png" alt="">
       </div>
     </div>
-    <h1>연습 영상만 보내세요.<br><em>코치가 영상으로 <span style="white-space:nowrap">봐 드려요.</span></em></h1>
-    <p class="lead">국가대표 출신 코치의 1:1 영상 피드백.<br>언제 어디서나, 합리적인 가격으로.</p>
+    <h1><span style="white-space:nowrap">국가대표 출신 코치의</span><br><em>1:1 영상 코칭</em></h1>
+    <p class="lead">장소·시간 제약 없이 연습 영상 하나로<br>정확한 교정 포인트와 맞춤 연습법까지.</p>
+    <p class="from"><b id="from-price">18,000원</b>부터 · MTB · BMX 프리스타일 · BMX 레이싱</p>
     <div class="acts">
       <a class="btn" href="#apply">신청하기 <span class="arr">→</span></a>
       <a class="link offline-top" href="#" target="_blank" rel="noopener">오프라인 강습 신청 <span class="arr">↗</span></a>
     </div>
-    <p class="meta"><span>ONLINE COACHING</span><span>/</span><b>MTB</b><span>/</span><b>BMX FREESTYLE</b><span>/</span><b>BMX RACING</b></p>
+    <p class="meta"><span>RUPPELL ONLINE COACHING</span></p>
   </div>
   <p class="vert">Heading to the top, staying at the top.</p>
 </header>
@@ -773,6 +776,7 @@ footer img{height:16px;width:auto;opacity:.8}
   });
 
   $("offline-link").href = OFFLINE_URL;
+  $("from-price").textContent = won(Math.min.apply(null, PRODUCTS.map(function(p){ return p.price; }))) + "원";
   document.querySelectorAll(".offline-top").forEach(function(a){ a.href = OFFLINE_URL; });
 
   /* ---------- 종목과 기술 선택지 (Code.gs 의 DISCIPLINES 와 똑같이 맞춰요) ---------- */
