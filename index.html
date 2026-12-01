@@ -8,6 +8,9 @@
 <meta name="theme-color" content="#05070d">
 
 <script>
+function track(name, params){ try{ if (window.GA4_ID && window.gtag) gtag("event", name, params || {}); }catch(e){} }
+</script>
+<script>
 /* ================================================================
    ★ 여기만 고치면 돼요 ★
    - APPS_SCRIPT_URL : 구글 Apps Script를 배포하고 받은 주소(…/exec)를 따옴표 안에 붙여 넣어요.
@@ -21,9 +24,9 @@ const OFFLINE_URL = "https://jihobmx-hub.github.io/ruppell/";
 const SEASON = { start: "2027년 3월 1일", until: "2027년 2월 28일" };
 const PRODUCTS = [
   { id: "one",   name: "1건 피드백",      en: "SINGLE",        price: 18000,  season: 21000,  count: 1,  desc: "영상 1건 정밀 피드백. 처음이라면 가볍게 시작." },
-  { id: "three", name: "3건 묶음",        en: "PACK OF 3",     price: 45000,  season: 53000,  count: 3,  desc: "교정 → 재촬영 → 재확인. 변화를 직접 확인하는 구성." },
-  { id: "five",  name: "5건 묶음",        en: "PACK OF 5",     price: 69000,  season: 81000,  count: 5,  desc: "기술 하나를 완성까지. 건당 가장 합리적인 묶음." },
-  { id: "daily", name: "1개월 매일 코칭", en: "DAILY 1 MONTH", price: 149000, season: 175000, count: 30, desc: "1개월간 하루 1건. 보완점 1개 + 맞춤 연습 방법 1개로 매일 교정.", badge: "월 5명 한정" }
+  { id: "three", name: "3건 묶음",        en: "PACK OF 3",     price: 45000,  season: 53000,  count: 3,  desc: "교정 → 재촬영 → 재확인. 변화를 직접 확인하는 구성. 1개월 안에 사용." },
+  { id: "five",  name: "5건 묶음",        en: "PACK OF 5",     price: 69000,  season: 81000,  count: 5,  desc: "기술 하나를 완성까지. 건당 가장 합리적인 묶음. 2개월 안에 사용." },
+  { id: "daily", name: "1개월 매일 코칭", en: "DAILY 1 MONTH", price: 149000, season: 175000, count: 30, desc: "1개월간 주말 포함 매일 1건. 보완점 1개 + 맞춤 연습 방법 1개로 매일 교정.", badge: "월 5명 한정" }
 ];
 </script>
 
@@ -305,6 +308,49 @@ footer img{height:16px;width:auto;opacity:.8}
   .rv{opacity:1;transform:none;transition:none}
   .rider.arrived .bike svg,.rider.arrived .flag i{animation:none}
 }
+
+/* ===== 교안 반영 추가분 ===== */
+.nw,a[href^="tel:"]{white-space:nowrap}
+.hero .eyebrow{margin:0 0 .9rem;display:inline-flex;align-items:center;gap:.6rem;font-weight:800;font-size:clamp(.88rem,2.6vw,1.05rem);color:var(--sky)}
+.hero .eyebrow::before{content:"";width:28px;height:2px;background:var(--sky)}
+.why{display:grid;gap:14px;grid-template-columns:1fr;margin:0;padding:0}
+@media (min-width:860px){.why{grid-template-columns:repeat(3,1fr)}}
+.why li{list-style:none;border:1px solid var(--line);border-radius:6px;background:var(--ink-2);padding:22px 20px 24px;display:flex;flex-direction:column;gap:.7rem}
+.why .q{margin:0;font-size:.92rem;color:var(--muted);font-weight:700}
+.why .q::before{content:"Q. ";color:var(--sky)}
+.why h3{margin:0;font-size:1.25rem;font-weight:900;color:var(--white);line-height:1.3}
+.why p{margin:0;color:var(--ice);font-size:.95rem}
+.why .no{font-weight:900;font-size:.8rem;letter-spacing:.12em;color:var(--blue)}
+.proof{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:.5rem;padding:0;list-style:none}
+.proof li{font-size:.84rem;font-weight:700;color:var(--sky);border:1px solid var(--line-2);border-radius:999px;padding:.25rem .75rem}
+.cvh{margin:1.6rem 0 .2rem;font-size:.82rem;font-weight:800;color:var(--sky);letter-spacing:.02em}
+.cvh:first-of-type{margin-top:0}
+.cv li .first{font-style:normal;font-size:.7rem;font-weight:800;color:var(--ink);background:var(--white);border-radius:4px;padding:.05rem .4rem;margin-right:.45rem;vertical-align:middle}
+.ride{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@media (min-width:860px){.ride{grid-template-columns:1.5fr 1fr 1fr;grid-template-rows:auto auto}.ride .r1{grid-row:span 2}}
+.ride figure{margin:0;position:relative;overflow:hidden;border-radius:6px;background:#0A1228;aspect-ratio:3/4}
+.ride .wide{grid-column:1/-1;aspect-ratio:3/2}
+@media (min-width:860px){.ride .wide{grid-column:2/4;aspect-ratio:auto}.ride .r1{aspect-ratio:auto}}
+.ride img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.ride figure:hover img{transform:scale(1.04)}
+.ride figcaption{position:absolute;left:10px;bottom:10px;right:10px;font-size:.78rem;font-weight:800;color:#fff;background:rgba(5,7,13,.78);border-radius:10px;padding:.3rem .7rem;width:max-content;max-width:calc(100% - 20px)}
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 0;font-weight:900;font-size:1.05rem;color:var(--white)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.4rem;color:var(--sky);transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .a{margin:0 0 1.2rem;color:var(--ice)}
+.biz{display:block;width:100%;margin-top:.6rem;line-height:1.8}
+.coach{align-items:center}
+.cvtabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.cvtabs button{font:inherit;font-weight:800;font-size:.88rem;color:var(--ice);background:transparent;border:1.5px solid var(--line-2);border-radius:999px;padding:.45rem 1rem;cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+.cvtabs button:hover{border-color:var(--sky)}
+.cvtabs button[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.cvpanes .cv{animation:cvIn .45s var(--ease)}
+@keyframes cvIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.cv li .tg{font-style:normal;font-size:.72rem;font-weight:800;color:var(--sky);border:1px solid var(--line-2);border-radius:4px;padding:.05rem .4rem;margin-right:.5rem;vertical-align:middle}
+@media (min-width:860px){.cvpanes{min-height:290px}}
 </style>
 </head>
 <body>
@@ -333,12 +379,12 @@ footer img{height:16px;width:auto;opacity:.8}
         <img class="front" src="assets/logo.png" alt="">
       </div>
     </div>
+    <p class="eyebrow">MTB 입문~중급 · BMX 입문~엘리트 · 나이 제한 없음</p>
     <h1><span style="white-space:nowrap">국가대표 출신 코치의</span><br><em>1:1 영상 코칭</em></h1>
-    <p class="lead">장소·시간 제약 없이 연습 영상 하나로<br>정확한 교정 포인트와 맞춤 연습법까지.</p>
-    <p class="from"><b id="from-price">18,000원</b>부터 · MTB · BMX 프리스타일 · BMX 레이싱</p>
+    <p class="lead">연습 영상을 카카오톡으로 보내면<br><span class="nw">보낸 당일,</span> <span class="nw">지금 가장 먼저 고칠 점과</span> <span class="nw">연습법을 알려 드립니다.</span></p>
+    <p class="from"><b id="from-price">18,000원</b>부터 · <span class="nw">보낸 당일 피드백</span></p>
     <div class="acts">
-      <a class="btn" href="#apply">신청하기 <span class="arr">→</span></a>
-      <a class="link offline-top" href="#" target="_blank" rel="noopener">오프라인 강습 신청 <span class="arr">↗</span></a>
+      <a class="btn" href="#apply" data-track="hero_cta">신청하기 <span class="arr">→</span></a>
     </div>
     <p class="meta"><span>RUPPELL ONLINE COACHING</span></p>
   </div>
@@ -354,6 +400,21 @@ footer img{height:16px;width:auto;opacity:.8}
 
 <main id="main">
 
+  <section class="s wrap" id="why" aria-labelledby="why-h">
+    <div class="s-head rv">
+      <p class="k">WHY RUPPELL?</p>
+      <h2 id="why-h">혼자 연습해도 늘지 않던<br>이유를 찾아 드립니다</h2>
+    </div>
+    <ul class="why rv">
+      <li><span class="no">01</span><p class="q">유튜브 보고 따라 해도 안 돼요</p><h3>하는 방법보다, 내 문제부터</h3><p>유튜브는 기술을 하는 방법만 알려 줍니다. RUPPELL은 내 영상을 보고 지금 가장 시급한 문제를 찾아, 그 부분부터 고칩니다.</p></li>
+      <li><span class="no">02</span><p class="q">동호회 선배에게 물어보면 안 되나요?</p><h3>검증된 코치가 직접 봐요</h3><p>검증되지 않은 조언은 잘못된 습관이나 부상으로 이어질 수 있어요. 국가대표 출신, 전문스포츠지도사 2급 헤드 코치가 직접 분석합니다.</p></li>
+      <li><span class="no">03</span><p class="q">레슨 받으러 갈 시간이 없어요</p><h3>카톡으로 보내면 그날 답장</h3><p>장소와 시간에 상관없이, 연습 영상을 카카오톡이나 문자로 보내면 보낸 당일 피드백을 받습니다.</p></li>
+    </ul>
+    <ul class="proof rv">
+      <li>BMX 프리스타일 국가대표</li><li>아시아 선수권 동메달</li><li>한국 내셔널 챔피언</li><li>BMX 레이싱 국가대표 선발전 1위</li><li>전문스포츠지도사 2급</li>
+    </ul>
+  </section>
+
   <section class="s wrap" id="program" aria-labelledby="program-h">
     <div class="s-head rv">
       <p class="k">코칭 범위</p>
@@ -364,7 +425,7 @@ footer img{height:16px;width:auto;opacity:.8}
         <div class="txt">
         <div class="body">
           <h3>MTB 평지 트릭 <span>입문 ~ 중급</span></h3>
-          <p>평지에서 완성하는 바이크 컨트롤</p>
+          <p>평지 기본 트릭부터 에어 기술까지</p>
           <ul class="tricks"><li>스탠딩</li><li>홉핑</li><li>바니홉</li><li>메뉴얼</li><li>윌리</li><li>베이직 에어</li></ul>
         </div>
         </div>
@@ -400,8 +461,8 @@ footer img{height:16px;width:auto;opacity:.8}
     </div>
     <ol class="flow rv">
       <li><h3>신청</h3><p>신청서 작성 후 코치가 개별 연락, 결제 안내</p></li>
-      <li><h3>영상 전송</h3><p>결제 확인 후 촬영 가이드에 맞춘 연습 영상 전송</p></li>
-      <li><h3>코치 피드백</h3><p>헤드 코치가 직접 분석한 교정 포인트와 연습 방법을 영상 또는 글로 전달</p></li>
+      <li><h3>영상 전송</h3><p>결제 확인 후 촬영 가이드에 맞춰 찍은 연습 영상을 카카오톡이나 문자로 전송</p></li>
+      <li><h3>당일 피드백</h3><p>영상을 보낸 당일, 헤드 코치가 직접 분석한 교정 포인트와 연습 방법 전달</p></li>
       <li><h3>연습 후 재전송</h3><p>교정 후 다시 촬영해 변화 확인</p></li>
     </ol>
   </section>
@@ -496,13 +557,63 @@ footer img{height:16px;width:auto;opacity:.8}
         <p class="k" style="color:var(--sky);font-weight:700;font-size:.85rem;margin:0 0 .8rem">국가대표 출신 헤드 코치 직접 분석</p>
         <h2 id="coach-h" class="nm">JIHO<br>LEE</h2>
         <p class="ko">이지호 헤드 코치</p>
-        <ul class="cv">
-          <li>BMX 프리스타일 국가대표</li>
-          <li>하계 청소년 국가대표 코치</li>
-          <li>전문스포츠지도사 2급</li>
-          <li>경희대 스포츠지도학과 출신</li>
-        </ul>
+        <div class="cvtabs" role="tablist" aria-label="코치 경력">
+          <button type="button" role="tab" id="t-fs" aria-controls="cv-fs" aria-selected="true">BMX 프리스타일</button>
+          <button type="button" role="tab" id="t-rc" aria-controls="cv-rc" aria-selected="false" tabindex="-1">BMX 레이싱</button>
+          <button type="button" role="tab" id="t-cf" aria-controls="cv-cf" aria-selected="false" tabindex="-1">지도 · 자격</button>
+        </div>
+        <div class="cvpanes">
+          <ul class="cv" id="cv-fs" role="tabpanel" aria-labelledby="t-fs">
+            <li>대한체육회 BMX 프리스타일 국가대표</li>
+            <li><i class="first">국내 최초</i>BMX 프리스타일 아시아 선수권 대회 동메달</li>
+            <li><i class="first">국내 최초</i>춘천 인터내셔널 BMX 프리스타일 챔피언십 우승</li>
+            <li>BMX 프리스타일 한국 내셔널 챔피언</li>
+            <li>춘천레저스포츠 전국 액션스포츠 챔피언십 3관왕</li>
+          </ul>
+          <ul class="cv" id="cv-rc" role="tabpanel" aria-labelledby="t-rc" hidden>
+            <li>BMX 국가대표 선발전 1위</li>
+            <li>문화체육관광부 전국 학생 BMX 대회 1위</li>
+            <li>BMX Korea Cup 1위</li>
+            <li>위아위스배 전국 BMX 대회 1위</li>
+            <li>양양 전국 BMX 왕중왕전 1위</li>
+          </ul>
+          <ul class="cv" id="cv-cf" role="tabpanel" aria-labelledby="t-cf" hidden>
+            <li><i class="tg">지도</i>하계 청소년 국가대표 코치</li>
+            <li><i class="tg">지도</i>서울 BMX 유소년팀 코치</li>
+            <li><i class="tg">지도</i>노원 X-TOP BMX 코치</li>
+            <li><i class="tg">학력</i>경희대학교 스포츠지도학과</li>
+            <li><i class="tg">자격</i>전문스포츠지도사 2급</li>
+          </ul>
+        </div>
       </div>
+    </div>
+  </section>
+
+  <section class="s wrap" id="riding" aria-labelledby="riding-h">
+    <div class="s-head rv">
+      <p class="k">HEAD COACH</p>
+      <h2 id="riding-h">타 본 사람만 아는<br>디테일까지 잡아냅니다</h2>
+    </div>
+    <div class="ride rv">
+      <figure class="r1"><img src="assets/coach-podium.jpg" alt="2024 춘천 BMX 프리스타일 챔피언십 시상대에 선 이지호 코치" loading="lazy"></figure>
+      <figure><img src="assets/coach-air-jp.jpg" alt="일본 BMX 프리스타일 대회에서 점프하는 이지호 코치" loading="lazy" style="object-position:72% 0%"></figure>
+      <figure><img src="assets/coach-mtb-win.jpg" alt="스페셜라이즈드 MTB 빅에어 점프 콘테스트 우승 보드를 든 이지호 코치" loading="lazy" style="object-position:50% 40%"></figure>
+      <figure class="wide"><img src="assets/coach-mtb-flip.jpg" alt="MTB 백플립을 하는 이지호 코치" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="s wrap" id="faq" aria-labelledby="faq-h">
+    <div class="s-head rv">
+      <p class="k">자주 묻는 질문</p>
+      <h2 id="faq-h">신청 전에 궁금한 것들</h2>
+    </div>
+    <div class="faq rv">
+      <details><summary>영상은 어떻게 보내나요?</summary><p class="a">카카오톡이나 문자로 보내 주시면 돼요. 촬영 방법은 위의 촬영 가이드를 참고해 주세요.</p></details>
+      <details><summary>피드백은 언제 받나요?</summary><p class="a">영상을 보낸 당일 받습니다.</p></details>
+      <details><summary>나이 제한이 있나요?</summary><p class="a">없어요. 아이부터 성인까지 누구나 신청할 수 있어요. 만 14세 미만은 보호자가 신청해 주세요.</p></details>
+      <details><summary>묶음 상품은 언제까지 쓸 수 있나요?</summary><p class="a">3건 묶음은 1개월, 5건 묶음은 2개월 안에 사용하시면 됩니다.</p></details>
+      <details><summary>1개월 매일 코칭은 주말에도 되나요?</summary><p class="a">네, 주말을 포함해 매일 받을 수 있어요.</p></details>
+      <details><summary>결제는 언제 하나요?</summary><p class="a">신청서를 보내 주시면 코치가 직접 연락드려 결제 방법을 안내해 드려요.</p></details>
     </div>
   </section>
 
@@ -514,7 +625,7 @@ footer img{height:16px;width:auto;opacity:.8}
           <h2 id="form-h">작성 1분,<br>확인 후 개별 연락</h2>
         </div>
         <p>결제는 신청 후 개별 안내</p>
-        <p class="mini">문의 · Instagram <a href="https://www.instagram.com/ruppell_bmx_team/" target="_blank" rel="noopener">@ruppell_bmx_team</a></p>
+        <p class="mini">문의 · 전화 <a href="tel:01074858084">010-7485-8084</a> · Instagram <a href="https://www.instagram.com/ruppell_bmx_team/" target="_blank" rel="noopener">@ruppell_bmx_team</a></p>
       </div>
 
       <div>
@@ -578,12 +689,6 @@ footer img{height:16px;width:auto;opacity:.8}
             <p class="err" id="e-skills" aria-live="polite"></p>
           </fieldset>
 
-          <div class="field full">
-            <label for="f-pain">지금 가장 막히는 점</label>
-            <textarea id="f-pain" name="pain" maxlength="500" placeholder="예: 바니홉 시 앞바퀴는 뜨는데 뒷바퀴가 따라 올라오지 않음" aria-describedby="e-pain"></textarea>
-            <span class="counter" id="pain-count">0 / 500</span>
-            <p class="err" id="e-pain" aria-live="polite"></p>
-          </div>
 
           <fieldset class="field full" aria-describedby="e-product">
             <legend>원하는 상품</legend>
@@ -643,7 +748,8 @@ footer img{height:16px;width:auto;opacity:.8}
 <footer>
   <div class="wrap">
     <img src="assets/logo.png" alt="RUPPELL BMX TEAM" width="110" height="16">
-    <span>RUPPELL BMX ACADEMY · 루펠 온라인 코칭 (시험 운영) · Instagram <a href="https://www.instagram.com/ruppell_bmx_team/" target="_blank" rel="noopener">@ruppell_bmx_team</a></span>
+    <span>RUPPELL BMX ACADEMY · 루펠 온라인 코칭 · Instagram <a href="https://www.instagram.com/ruppell_bmx_team/" target="_blank" rel="noopener">@ruppell_bmx_team</a></span>
+    <span class="biz">대표 이지호 · 사업자등록번호 675-54-01021 · 연락처 <a href="tel:01074858084">010-7485-8084</a></span>
   </div>
 </footer>
 
@@ -829,7 +935,7 @@ footer img{height:16px;width:auto;opacity:.8}
   /* ---------- 나이 선택지 ---------- */
   var age = $("f-age");
   age.appendChild(new Option("나이를 골라 주세요", ""));
-  for (var a = 4; a <= 18; a++) age.appendChild(new Option("만 " + a + "세", String(a)));
+  for (var a = 1; a <= 18; a++) age.appendChild(new Option("만 " + a + "세", String(a)));
 
   /* ---------- 본인/자녀 ---------- */
   function syncTarget(){
@@ -846,10 +952,9 @@ footer img{height:16px;width:auto;opacity:.8}
     e.target.value = d.length < 4 ? d : d.length < 8 ? d.slice(0,3) + "-" + d.slice(3) : d.slice(0,3) + "-" + d.slice(3, d.length - 4) + "-" + d.slice(-4);
   });
 
-  $("f-pain").addEventListener("input", function(e){ $("pain-count").textContent = e.target.value.length + " / 500"; });
 
   /* ---------- 1차 필터 (서버 Code.gs 와 같은 규칙) ---------- */
-  var BAD_WORDS = ["test","tester","asdf","qwer","qwerty","zxcv","abcd","admin","aaaa","테스트","없음","모름","장난"];
+  var BAD_WORDS = ["test","tester","asdf","qwer","qwerty","zxcv","abcd","admin","aaaa","테스트","없음","모름","장난","씨발","시발","씨바","씨팔","병신","개새","새끼","좆","존나","졸라","지랄","미친","염병","엠창","느금","니미","애미","애비","꺼져","섹스","보지","자지","fuck","shit","bitch","sex","dick"];
   function badName(s){
     var t = (s || "").replace(/\s+/g, "");
     if (t.length < 2 || t.length > 20) return true;
@@ -875,8 +980,8 @@ footer img{height:16px;width:auto;opacity:.8}
     return false;
   }
 
-  var FIELDS = ["name","phone","child","age","bike","skills","pain","product","safety","privacy"];
-  var INPUT_OF = {name:"f-name",phone:"f-phone",child:"f-child",age:"f-age",bike:"f-bike",pain:"f-pain"};
+  var FIELDS = ["name","phone","child","age","bike","skills","product","safety","privacy"];
+  var INPUT_OF = {name:"f-name",phone:"f-phone",child:"f-child",age:"f-age",bike:"f-bike"};
   function setErr(k, msg){
     var e = $("e-" + k); if (e) e.textContent = msg || "";
     if (INPUT_OF[k]) $(INPUT_OF[k]).setAttribute("aria-invalid", msg ? "true" : "false");
@@ -892,7 +997,7 @@ footer img{height:16px;width:auto;opacity:.8}
       bike: $("f-bike").value,
       exp: $("f-exp").value,
       skills: Array.prototype.map.call(document.querySelectorAll("input[name=skills]:checked"), function(c){ return c.value; }),
-      pain: $("f-pain").value.trim(),
+      pain: "",
       product: (document.querySelector("input[name=product]:checked") || {}).value || "",
       productPrice: "",
       safety: $("f-safety").checked,
@@ -915,8 +1020,6 @@ footer img{height:16px;width:auto;opacity:.8}
     }
     if (!v.bike) errs.bike = "종목을 골라 주세요";
     if (!v.skills.length) errs.skills = v.bike ? "배우고 싶은 기술을 하나 이상 골라 주세요" : "종목을 먼저 선택해 주세요";
-    if (v.pain.replace(/\s+/g,"").length < 10) errs.pain = "막히는 점을 10자 이상 작성해 주세요. 자세할수록 정확한 분석이 가능합니다";
-    else if (badText(v.pain)) errs.pain = "막히는 점을 문장으로 적어 주세요";
     if (!v.product) errs.product = "원하는 상품을 골라 주세요";
     if (!v.safety) errs.safety = "안전 약속에 체크해 주세요";
     if (!v.privacy) errs.privacy = "개인정보 수집·이용에 동의해 주세요";
@@ -950,7 +1053,7 @@ footer img{height:16px;width:auto;opacity:.8}
 
   function showDone(){
     $("form").hidden = true; $("setup-note").hidden = true;
-    $("done").hidden = false; $("done").focus();
+    track("form_submit"); $("done").hidden = false; $("done").focus();
   }
 
   if (!APPS_SCRIPT_URL) $("setup-note").hidden = false;
@@ -1017,6 +1120,40 @@ footer img{height:16px;width:auto;opacity:.8}
         toast("bad", "전송에 실패했습니다. 인터넷 연결을 확인해 주세요. 계속 실패하면 인스타그램 @ruppell_bmx_team 으로 DM 주세요.");
       })
       .then(function(){ sending = false; btn.disabled = false; btn.textContent = "신청서 보내기"; });
+  });
+})();
+</script>
+<script>
+// ▼ 측정(3회차 GA4 실습 때 채워요). 비어 있으면 아무것도 보내지 않아요.
+var GA4_ID = "";
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+if (GA4_ID){ var g=document.createElement("script"); g.async=true; g.src="https://www.googletagmanager.com/gtag/js?id="+GA4_ID; document.head.appendChild(g); gtag("js", new Date()); gtag("config", GA4_ID); }
+document.addEventListener("click", function(e){ var a=e.target.closest("[data-track]"); if (a) track(a.getAttribute("data-track")); });
+(function(){ var started=false; var f=document.getElementById("form"); if(!f) return;
+  f.addEventListener("focusin", function(){ if(!started){ started=true; track("form_start"); } }); })();
+</script>
+<script>
+/* 코치 경력 탭 */
+(function(){
+  var tabs = [].slice.call(document.querySelectorAll('.cvtabs [role="tab"]'));
+  function pick(t, focus){
+    tabs.forEach(function(x){
+      var on = x === t;
+      x.setAttribute("aria-selected", on ? "true" : "false");
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) t.focus();
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener("click", function(){ pick(t); });
+    t.addEventListener("keydown", function(e){
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft"){
+        e.preventDefault();
+        pick(tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length], true);
+      }
+    });
   });
 })();
 </script>
