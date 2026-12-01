@@ -196,10 +196,10 @@ h2{font-weight:900;font-size:clamp(1.75rem,5.6vw,3rem);line-height:1.18;letter-s
 /* 코치 */
 .coach{display:grid;gap:clamp(24px,5vw,56px);align-items:end}
 @media (min-width:860px){.coach{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
-.coach figure{margin:0 18px 0 0;position:relative;max-width:340px}
-@media (min-width:860px){.coach figure{max-width:480px}}
+.coach figure{margin:0 18px 0 0;position:relative;max-width:320px}
+@media (min-width:860px){.coach figure{max-width:440px}}
 .coach figure::before{content:"";position:absolute;inset:18px -18px -18px 18px;background:var(--blue);z-index:-1}
-.coach figure img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 0;filter:grayscale(.2) contrast(1.05)}
+.coach figure img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;object-position:50% 0;filter:grayscale(.2) contrast(1.05)}
 .coach figcaption{font-size:.75rem;color:var(--muted);margin-top:1.8rem}
 .coach .nm{font-family:var(--d);font-style:italic;font-weight:900;font-stretch:125%;font-size:clamp(2.8rem,10vw,6rem);line-height:.9;margin:0;color:var(--white)}
 .coach .ko{color:var(--sky);font-weight:700;margin:.6rem 0 1.6rem}
@@ -478,7 +478,7 @@ footer img{height:16px;width:auto;opacity:.8}
   <section class="s wrap" id="coach" aria-labelledby="coach-h">
     <div class="coach">
       <figure class="rv">
-        <img src="assets/coach.jpg" alt="헤드 코치 이지호" width="680" height="510" loading="lazy">
+        <img src="assets/coach-waist.jpg" alt="헤드 코치 이지호" width="900" height="1347" loading="lazy">
       </figure>
       <div class="rv">
         <p class="k" style="color:var(--sky);font-weight:700;font-size:.85rem;margin:0 0 .8rem">국가대표 출신 헤드 코치 직접 분석</p>
