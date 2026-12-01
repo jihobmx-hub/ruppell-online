@@ -85,18 +85,11 @@ a{color:inherit}
 @media (min-width:860px){.nav .hide-m{display:list-item}}
 
 /* 히어로 */
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
-.hero .photo{position:absolute;inset:0;z-index:-2}
-.hero .photo img{width:100%;height:110%;object-fit:cover;object-position:62% 30%;will-change:transform}
+.hero{position:relative;min-height:92svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
 .hero .shade{position:absolute;inset:0;z-index:-1;background:
-  linear-gradient(180deg,rgba(5,7,13,.55) 0%,rgba(5,7,13,.1) 30%,rgba(5,7,13,.55) 62%,var(--ink) 100%),
-  radial-gradient(120% 80% at 80% 10%,rgba(31,79,255,.25),transparent 60%)}
-@media (min-width:960px){
-  .hero .photo{left:42%}
-  .hero .shade{background:
-    linear-gradient(90deg,var(--ink) 40%,rgba(5,7,13,.6) 52%,rgba(5,7,13,.05) 75%),
-    linear-gradient(180deg,rgba(5,7,13,.4) 0%,transparent 30%,transparent 70%,var(--ink) 100%)}
-}
+  radial-gradient(60% 55% at 78% 18%,rgba(31,79,255,.38),transparent 70%),
+  radial-gradient(45% 40% at 12% 90%,rgba(162,202,252,.10),transparent 70%),
+  linear-gradient(180deg,#070b18 0%,var(--ink) 100%)}
 .hero .inner{width:100%;padding-top:110px;padding-bottom:clamp(28px,7vh,72px)}
 .logo-stage{perspective:900px;width:min(560px,86vw);margin:0 0 clamp(26px,5vh,44px)}
 .logo-3d{position:relative;transform-style:preserve-3d;will-change:transform}
@@ -114,11 +107,11 @@ a{color:inherit}
 .hero .cap{position:absolute;right:var(--gut);top:84px;font-size:.72rem;color:var(--muted);letter-spacing:.04em;text-align:right;display:none}
 @media (min-width:960px){.hero .cap{display:block}}
 
-/* 트릭 띠 */
+/* RUPPELL 띠 */
 .band{position:relative;margin:clamp(40px,8vw,90px) 0 0;transform:rotate(-2.2deg);background:var(--blue);overflow:hidden;padding:.85rem 0;border-block:1px solid #5b7dff}
 .band .track{display:flex;width:max-content;will-change:transform}
-.band span{font-family:var(--d);font-style:italic;font-weight:900;font-stretch:125%;font-size:clamp(1.3rem,4.4vw,2.4rem);line-height:1;color:#fff;white-space:nowrap;padding-right:1.2em}
-.band span i{font-style:normal;color:var(--ink);opacity:.55;margin-left:1.2em}
+.band span{display:flex;align-items:center;gap:clamp(36px,6vw,72px);padding-right:clamp(36px,6vw,72px)}
+.band img{height:clamp(30px,5.4vw,52px);width:auto;flex:none}
 
 /* 섹션 공통 */
 section.s{padding-top:clamp(72px,12vw,140px)}
@@ -132,14 +125,13 @@ h2{font-weight:900;font-size:clamp(1.75rem,5.6vw,3rem);line-height:1.18;letter-s
 .disc{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .disc > li{position:relative;border-bottom:1px solid var(--line);padding:clamp(24px,4vw,40px) 0;display:grid;gap:1.2rem;overflow:hidden}
 @media (min-width:860px){.disc > li{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem;align-items:center}.disc > li:nth-child(even) .pic{order:-1}}
-@media (min-width:860px){.disc > li .word{font-size:clamp(3rem,5vw,5.2rem)}}
-.disc .pic{margin:0;overflow:hidden;border-radius:4px;aspect-ratio:3/2;background:var(--ink-2)}
-.disc .pic img{width:100%;height:118%;object-fit:cover;filter:saturate(.75) contrast(1.05);transform:translateY(var(--py,0px)) scale(1.04);transition:filter .6s}
-.disc > li.on .pic img,.disc > li:hover .pic img{filter:saturate(1) contrast(1.05)}
+.disc .pic{position:relative;margin:0;overflow:hidden;border-radius:6px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#0b2a8f 0%,var(--blue) 55%,#6aa2ff 100%)}
+.disc .pic::before{content:"";position:absolute;inset:-20%;background:repeating-linear-gradient(115deg,rgba(255,255,255,.07) 0 2px,transparent 2px 26px);transform:translateX(var(--py,0px))}
+.disc .pic .big{position:relative;margin:0;text-align:center;font-family:var(--d);font-style:italic;font-weight:900;font-stretch:125%;font-size:clamp(2.6rem,11vw,5.4rem);line-height:.9;color:#fff;letter-spacing:-.01em;text-shadow:0 6px 30px rgba(3,8,20,.35);transform:translateY(calc(var(--py,0px) * -.4));white-space:nowrap}
+.disc .pic .big small{display:block;font-size:.26em;letter-spacing:.14em;font-weight:800;color:rgba(255,255,255,.75);margin-bottom:.45em}
+@media (min-width:860px){.disc .pic .big{font-size:clamp(2.8rem,5.2vw,5.2rem)}}
 .disc .txt{display:grid;gap:1rem}
-.disc .word{font-family:var(--d);font-style:italic;font-weight:900;font-stretch:125%;font-size:clamp(2.4rem,10.5vw,7.2rem);white-space:nowrap;line-height:.86;letter-spacing:-.01em;color:transparent;-webkit-text-stroke:1.5px var(--line-2);transition:color .5s var(--ease),-webkit-text-stroke-color .5s;margin:0}
-.disc li.on .word,.disc li:hover .word{color:var(--white);-webkit-text-stroke-color:var(--white)}
-.disc .word small{display:block;font-size:.26em;letter-spacing:.04em;-webkit-text-stroke:0;color:var(--sky);margin-top:.5em;font-weight:700}
 .disc .body h3{margin:0;font-size:1.15rem;font-weight:900;color:var(--white);display:flex;gap:.7rem;align-items:baseline;flex-wrap:wrap}
 .disc .body h3 span{font-size:.8rem;font-weight:700;color:var(--go)}
 .disc .body p{margin:.35rem 0 .8rem;color:var(--ice)}
@@ -204,16 +196,15 @@ h2{font-weight:900;font-size:clamp(1.75rem,5.6vw,3rem);line-height:1.18;letter-s
 /* 코치 */
 .coach{display:grid;gap:clamp(24px,5vw,56px);align-items:end}
 @media (min-width:860px){.coach{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
-.coach figure{margin:0 18px 0 0;position:relative;max-width:300px}
-@media (min-width:860px){.coach figure{max-width:420px}}
+.coach figure{margin:0 18px 0 0;position:relative;max-width:340px}
+@media (min-width:860px){.coach figure{max-width:480px}}
 .coach figure::before{content:"";position:absolute;inset:18px -18px -18px 18px;background:var(--blue);z-index:-1}
-.coach figure img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 0;filter:grayscale(.2) contrast(1.05)}
+.coach figure img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 0;filter:grayscale(.2) contrast(1.05)}
 .coach figcaption{font-size:.75rem;color:var(--muted);margin-top:1.8rem}
 .coach .nm{font-family:var(--d);font-style:italic;font-weight:900;font-stretch:125%;font-size:clamp(2.8rem,10vw,6rem);line-height:.9;margin:0;color:var(--white)}
 .coach .ko{color:var(--sky);font-weight:700;margin:.6rem 0 1.6rem}
 .cv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.cv li{display:grid;grid-template-columns:4.5rem 1fr;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--line)}
-.cv b{font-family:var(--d);font-style:italic;font-weight:800;color:var(--sky)}
+.cv li{padding:.85rem 0;border-bottom:1px solid var(--line)}
 
 /* 신청서 */
 .apply{display:grid;gap:clamp(28px,5vw,64px)}
@@ -323,8 +314,7 @@ footer img{height:16px;width:auto;opacity:.8}
 </nav>
 
 <header class="hero" id="top">
-  <div class="photo"><img src="assets/hero.jpg" alt="밤 스케이트파크에서 점프하는 BMX 라이더" fetchpriority="high"></div>
-  <div class="shade"></div>
+    <div class="shade"></div>
   <div class="wrap inner">
     <div class="logo-stage" aria-hidden="true">
       <div class="logo-3d" id="logo3d">
@@ -345,8 +335,8 @@ footer img{height:16px;width:auto;opacity:.8}
 
 <div class="band" aria-hidden="true">
   <div class="track" id="band">
-    <span>BUNNYHOP<i>/</i>MANUAL<i>/</i>TAILWHIP<i>/</i>BARSPIN<i>/</i>360<i>/</i>BACKFLIP<i>/</i>GATE START<i>/</i>QUARTER AIR<i>/</i></span>
-    <span>BUNNYHOP<i>/</i>MANUAL<i>/</i>TAILWHIP<i>/</i>BARSPIN<i>/</i>360<i>/</i>BACKFLIP<i>/</i>GATE START<i>/</i>QUARTER AIR<i>/</i></span>
+    <span><img src="assets/logo.png" alt=""><img src="assets/logo.png" alt=""><img src="assets/logo.png" alt=""><img src="assets/logo.png" alt=""><img src="assets/logo.png" alt=""><img src="assets/logo.png" alt=""><img src="assets/logo.png" alt=""><img src="assets/logo.png" alt=""></span>
+    <span><img src="assets/logo.png" alt=""><img src="assets/logo.png" alt=""><img src="assets/logo.png" alt=""><img src="assets/logo.png" alt=""><img src="assets/logo.png" alt=""><img src="assets/logo.png" alt=""><img src="assets/logo.png" alt=""><img src="assets/logo.png" alt=""></span>
   </div>
 </div>
 
@@ -360,36 +350,33 @@ footer img{height:16px;width:auto;opacity:.8}
     <ul class="disc">
       <li class="rv">
         <div class="txt">
-        <p class="word">MTB<small>FLAT TRICKS</small></p>
         <div class="body">
           <h3>MTB 평지 트릭 <span>입문 ~ 중급</span></h3>
           <p>평지에서 완성하는 바이크 컨트롤</p>
           <ul class="tricks"><li>스탠딩</li><li>홉핑</li><li>바니홉</li><li>메뉴얼</li><li>윌리</li><li>베이직 에어</li></ul>
         </div>
         </div>
-        <figure class="pic"><img src="assets/mtb.jpg" alt="평지에서 바니홉하는 MTB 라이더" loading="lazy" width="1200" height="800"></figure>
+        <div class="pic" aria-hidden="true"><p class="big"><small>FLAT TRICKS</small>MTB</p></div>
       </li>
       <li class="rv">
         <div class="txt">
-        <p class="word">FREESTYLE<small>BMX</small></p>
         <div class="body">
           <h3>BMX 프리스타일 <span>입문 ~ 엘리트</span></h3>
           <p>기본기부터 대회 런까지, 단계별 맞춤 코칭</p>
           <ul class="tricks"><li>펌핑 · 메뉴얼 · 바니홉 등 기본기</li><li>베이직 에어 · 쿼터 에어</li><li>360 · Backflip 등 회전 기술</li><li>Barspin · Tailwhip 등 중급 기술</li><li>대회 런 구성 및 콤보 기술</li></ul>
         </div>
         </div>
-        <figure class="pic"><img src="assets/freestyle.jpg" alt="스케이트파크에서 테일휩하는 BMX 라이더" loading="lazy" width="1200" height="800"></figure>
+        <div class="pic" aria-hidden="true"><p class="big"><small>BMX</small>FREESTYLE</p></div>
       </li>
       <li class="rv">
         <div class="txt">
-        <p class="word">RACING<small>BMX</small></p>
         <div class="body">
           <h3>BMX 레이싱 <span>입문 ~ 엘리트</span></h3>
           <p>기본기부터 기록을 줄이는 상급 노하우까지</p>
           <ul class="tricks"><li>펌핑 · 평지 기본기</li><li>점프 · 메뉴얼</li><li>게이트</li><li>대회 분석 및 보완점 찾기</li></ul>
         </div>
         </div>
-        <figure class="pic"><img src="assets/racing.jpg" alt="게이트에서 출발하는 BMX 레이싱 선수들" loading="lazy" width="1200" height="800"></figure>
+        <div class="pic" aria-hidden="true"><p class="big"><small>BMX</small>RACING</p></div>
       </li>
     </ul>
   </section>
@@ -491,17 +478,17 @@ footer img{height:16px;width:auto;opacity:.8}
   <section class="s wrap" id="coach" aria-labelledby="coach-h">
     <div class="coach">
       <figure class="rv">
-        <img src="assets/coach.jpg" alt="헤드 코치 이지호" width="510" height="510" loading="lazy">
+        <img src="assets/coach.jpg" alt="헤드 코치 이지호" width="680" height="510" loading="lazy">
       </figure>
       <div class="rv">
         <p class="k" style="color:var(--sky);font-weight:700;font-size:.85rem;margin:0 0 .8rem">국가대표 출신 헤드 코치 직접 분석</p>
         <h2 id="coach-h" class="nm">JIHO<br>LEE</h2>
         <p class="ko">이지호 헤드 코치</p>
         <ul class="cv">
-          <li><b>2018</b><span>프리스타일 국가대표</span></li>
-          <li><b>2023</b><span>하계 청소년 국가대표 코치</span></li>
-          <li><b>—</b><span>전문스포츠지도사 2급</span></li>
-          <li><b>—</b><span>경희대 스포츠지도학과 출신</span></li>
+          <li>프리스타일 국가대표</li>
+          <li>하계 청소년 국가대표 코치</li>
+          <li>전문스포츠지도사 2급</li>
+          <li>경희대 스포츠지도학과 출신</li>
         </ul>
       </div>
     </div>
@@ -687,14 +674,14 @@ footer img{height:16px;width:auto;opacity:.8}
     hero.addEventListener("touchend", function(){ lastMove = 0; });
   }
 
-  /* 트릭 띠: 스크롤 속도에 따라 빨라져요 */
+  /* RUPPELL 띠: 스크롤 속도에 따라 빨라져요 */
   var band = document.getElementById("band"), bx = 0, lastY = window.scrollY, vel = 0;
 
   /* 스크롤 자전거 */
   var rider = document.getElementById("rider"), rbike = document.getElementById("rbike");
   var wheels = rbike.querySelectorAll(".wheel"), apply = document.getElementById("apply");
   var bxPos = 0, spin = 0, arrived = false;
-  var heroImg = document.querySelector(".hero .photo img"), pics = document.querySelectorAll(".disc .pic");
+  var pics = document.querySelectorAll(".disc .pic");
   rider.addEventListener("click", function(){ apply.scrollIntoView({behavior: reduce ? "auto" : "smooth"}); });
 
   function frame(){
@@ -712,12 +699,11 @@ footer img{height:16px;width:auto;opacity:.8}
       bx -= .6 + Math.min(14, Math.abs(vel) * .25);
       if (bx <= -half) bx += half;
       band.style.transform = "translate3d(" + bx.toFixed(1) + "px,0,0)";
-      if (y < window.innerHeight * 1.2) heroImg.style.transform = "translate3d(0," + (y * .22).toFixed(1) + "px,0)";
       for (var k = 0; k < pics.length; k++){
         var r = pics[k].getBoundingClientRect();
         if (r.bottom > 0 && r.top < window.innerHeight){
           var c = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
-          pics[k].style.setProperty("--py", (-c * 40 - 20).toFixed(1) + "px");
+          pics[k].style.setProperty("--py", (-c * 60).toFixed(1) + "px");
         }
       }
     }
